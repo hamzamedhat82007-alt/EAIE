@@ -44,6 +44,23 @@ h2.sec{font-size:clamp(26px,3.4vw,36px)}
 .lead{margin:0;font-size:17px;max-width:32em;color:#dfe6ff}
 .srch input{width:100%;font-size:17px;min-height:56px;padding:0 20px;border:0;border-radius:14px;background:#fff;color:#0b0d12;box-shadow:0 10px 30px rgba(3,12,60,.35)}
 .srch input::placeholder{color:#6b7280}
+.sw{position:relative}
+.sug{position:absolute;inset-inline:0;top:calc(100% + 8px);z-index:40;background:#fff;color:#0b0d12;border-radius:14px;box-shadow:0 18px 50px rgba(3,12,60,.4);max-height:min(62vh,480px);overflow-y:auto;overscroll-behavior:contain;padding:6px;text-align:start}
+.sug[hidden]{display:none}
+.sug h4{margin:10px 10px 4px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#596075;font-weight:600}
+.sug h4:first-child{margin-top:4px}
+.si{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;color:#0b0d12;text-decoration:none;scroll-margin:6px}
+.si:hover,.si.on{background:#eef2ff}
+.si .tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.si .tx b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si .tx small{color:#596075;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si mark{background:none;color:#1240e0;font-weight:700}
+.si .pl{flex:none;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:6px;border:1.5px solid #e1e4ec;color:#0b0d12}
+.si .pl.c{background:#1240e0;border-color:#1240e0;color:#fff}
+.si .pl.f{border-color:#1240e0;color:#1240e0}
+.sa{display:block;margin:4px 0 0;padding:11px 10px;border-top:1px solid #e5e7eb;font-weight:600;font-size:14.5px;color:#1240e0;text-decoration:none;text-align:center;border-radius:0 0 10px 10px}
+.sa:hover,.sa.on{background:#eef2ff}
+.sg0{padding:14px 12px;color:#596075}
 </style>
 <section class="band hero"><div class="wrap">
   <header class="top">
@@ -59,8 +76,9 @@ h2.sec{font-size:clamp(26px,3.4vw,36px)}
       <span class="term ltr">Fall 2026/2027</span>
       <h1 data-t="h1">Everything for the term, on one page</h1>
       <p class="lead" data-t="lead">Deadlines, LMS lectures and sheets, and Drive folders for every course. Tap a pin on the chip or pick a course below.</p>
-      <label class="srch"><span class="sr" data-t="sl">Search for a course or file</span>
-        <input id="q" type="search" autocomplete="off" data-tp="sp" placeholder="Search a course or file… e.g. Sheet 5 or ELE231"></label>
+      <div class="sw"><label class="srch"><span class="sr" data-t="sl">Search for a course or file</span>
+        <input id="q" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="sug" aria-expanded="false" data-tp="sp" placeholder="Search a course or file… e.g. Sheet 5 or ELE231"></label>
+        <div id="sug" class="sug" role="listbox" hidden></div></div>
     </div>
 
 <style>
@@ -385,7 +403,7 @@ const T={
   s_lec:'محاضرات',s_tut:'سكاشن وشيتات',s_lab:'لاب',s_asg:'أسايمنتات',s_exam:'امتحانات',s_mal:'ملازم',s_ref:'مراجع',s_old:'سنين فاتت',
   file:'ملف',zero:'لسه فاضي',openF:'افتح الفولدر ↗',notion:'Notion',drive:'الدرايف',onLms:'على الـ LMS',tDrv:'الملفات',
   ty_r:'ملف',ty_a:'تسليم',ty_f:'فولدر',ty_u:'لينك',ty_x:'مقفول',restr:'متاح لجروب معيّن بس',
-  deadlines:'مواعيد التسليم',closed:'خلص',lmsNote:'اللينكات دي بتفتح بحساب الـ LMS بتاعك.',drvNote:'كل ملف بيفتح لوحده على طول. الملفات متخزنة على جوجل درايف، فهتفتح في العارض بتاعه.',etc:'ملفات تانية',inDrv:'الفولدر على الدرايف ↗',kt_p:'PDF',kt_s:'Slides',kt_d:'Word',kt_v:'فيديو',kt_i:'صورة',kt_o:'ملف',kt_l:'فولدر',kt_k:'اختصار',fTitle:'{n} ملف فيه كلمة البحث، من الـ LMS والدرايف',revs:'مراجعات الفاينال',revLink:'المراجعة',revSum:'{n} مراجعة فاينال',noFin:'مفيش امتحانات فاينال سابقة على الدرايفات',finTitle:'الامتحانات الفاينال',finLead:'امتحانات الفاينال القديمة لكل مادة من كل الدرايفات، متقسمة حسب البرنامج، الأحدث الأول. ولو الامتحان ليه إجابة هتلاقيها جنبه على طول.',fOpen:'افتح',exam:'الامتحان',noAns:'من غير إجابة',finEmpty:'مفيش امتحانات فاينال للمادة دي على الدرايف لسه.',finSum:'{n} امتحان · {m} ليهم إجابات',extras:'تجميعات وإجابات زيادة',finCard:'{n} امتحان فاينال',qlFin:'الامتحانات الفاينال',qlFinS:'كل المواد',finTag:'فاينال',fMore:'و{n} كمان، اكتب كلمة أدق عشان تلاقي اللي عايزه.',
+  deadlines:'مواعيد التسليم',sgC:'المواد',sgF:'امتحانات الفاينال',sgD:'الملفات',sgAll:'شوف كل النتايج ({n}) ↓',sgNone:'مفيش حاجة بالاسم ده. جرّب كلمة تانية',sgCourse:'مادة',closed:'خلص',lmsNote:'اللينكات دي بتفتح بحساب الـ LMS بتاعك.',drvNote:'كل ملف بيفتح لوحده على طول. الملفات متخزنة على جوجل درايف، فهتفتح في العارض بتاعه.',etc:'ملفات تانية',inDrv:'الفولدر على الدرايف ↗',kt_p:'PDF',kt_s:'Slides',kt_d:'Word',kt_v:'فيديو',kt_i:'صورة',kt_o:'ملف',kt_l:'فولدر',kt_k:'اختصار',fTitle:'{n} ملف فيه كلمة البحث، من الـ LMS والدرايف',revs:'مراجعات الفاينال',revLink:'المراجعة',revSum:'{n} مراجعة فاينال',noFin:'مفيش امتحانات فاينال سابقة على الدرايفات',finTitle:'الامتحانات الفاينال',finLead:'امتحانات الفاينال القديمة لكل مادة من كل الدرايفات، متقسمة حسب البرنامج، الأحدث الأول. ولو الامتحان ليه إجابة هتلاقيها جنبه على طول.',fOpen:'افتح',exam:'الامتحان',noAns:'من غير إجابة',finEmpty:'مفيش امتحانات فاينال للمادة دي على الدرايف لسه.',finSum:'{n} امتحان · {m} ليهم إجابات',extras:'تجميعات وإجابات زيادة',finCard:'{n} امتحان فاينال',qlFin:'الامتحانات الفاينال',qlFinS:'كل المواد',finTag:'فاينال',fMore:'و{n} كمان، اكتب كلمة أدق عشان تلاقي اللي عايزه.',
   nTitle:'آخر الإضافات على الدرايف',snap:'بيانات الدرايف والـ LMS متاخدة يوم 19 ديسمبر 2026. الفولدرات واللينكات نفسها بتتحدث لوحدها، بس مواعيد التسليم ممكن تتغير، فاتأكد منها على الـ LMS.',
   mTitle:'درايفات Mainstream',mLead:'كل اللي على درايفات دفعات Mainstream اللي فاتت، متقسم على المواد. كل ملف بيفتح لوحده.',msOther:'مواد تانية',msSum:'{n} ملف من {g} فولدر',msBox:'من درايفات Mainstream',foot:'لو في فولدر ناقص أو لينك مش بيفتح معاك، كلّم مسؤول الماتريالز.'},
  en:{dept:'Electronics & AI Engineering',h1:'Everything for the term, on one page',lead:'Deadlines, LMS lectures and sheets, and Drive folders for every course. Tap a pin on the chip or pick a course below.',sl:'Search for a course or file',sp:'Search a course or file… e.g. Sheet 5 or ELE231',
@@ -398,7 +416,7 @@ const T={
   s_lec:'Lectures',s_tut:'Tutorials',s_lab:'Lab',s_asg:'Assignments',s_exam:'Exams',s_mal:'Malazem',s_ref:'References',s_old:'Past years',
   file:'files',zero:'Empty for now',openF:'Open folder ↗',notion:'Notion',drive:'Drive',onLms:'On the LMS',tDrv:'Files',
   ty_r:'File',ty_a:'Submit',ty_f:'Folder',ty_u:'Link',ty_x:'Locked',restr:'Only open to one group',
-  deadlines:'Deadlines',closed:'Closed',lmsNote:'These links open with your LMS login.',drvNote:'Each file opens on its own. They are stored on Google Drive, so they open in its viewer.',etc:'Other files',inDrv:'Folder on Drive ↗',kt_p:'PDF',kt_s:'Slides',kt_d:'Word',kt_v:'Video',kt_i:'Image',kt_o:'File',kt_l:'Folder',kt_k:'Shortcut',fTitle:'{n} files match, from the LMS and Drive',revs:'Final revision sheets',revLink:'Revision',revSum:'{n} final revision sheets',noFin:'No past final exams on the drives',finTitle:'Final exams',finLead:'Past finals for every course from all the drives, grouped by program, newest first. When an answer exists, it sits right next to its exam.',fOpen:'Open',exam:'Exam',noAns:'No answer',finEmpty:'No final exams for this course on the Drive yet.',finSum:'{n} exams · {m} with answers',extras:'Collections & extra answers',finCard:'{n} final exams',qlFin:'Final exams',qlFinS:'All courses',finTag:'Final',fMore:'{n} more. Type a more exact word to narrow it down.',
+  deadlines:'Deadlines',sgC:'Courses',sgF:'Final exams',sgD:'Files',sgAll:'See all {n} results ↓',sgNone:'Nothing matches that. Try another word',sgCourse:'Course',closed:'Closed',lmsNote:'These links open with your LMS login.',drvNote:'Each file opens on its own. They are stored on Google Drive, so they open in its viewer.',etc:'Other files',inDrv:'Folder on Drive ↗',kt_p:'PDF',kt_s:'Slides',kt_d:'Word',kt_v:'Video',kt_i:'Image',kt_o:'File',kt_l:'Folder',kt_k:'Shortcut',fTitle:'{n} files match, from the LMS and Drive',revs:'Final revision sheets',revLink:'Revision',revSum:'{n} final revision sheets',noFin:'No past final exams on the drives',finTitle:'Final exams',finLead:'Past finals for every course from all the drives, grouped by program, newest first. When an answer exists, it sits right next to its exam.',fOpen:'Open',exam:'Exam',noAns:'No answer',finEmpty:'No final exams for this course on the Drive yet.',finSum:'{n} exams · {m} with answers',extras:'Collections & extra answers',finCard:'{n} final exams',qlFin:'Final exams',qlFinS:'All courses',finTag:'Final',fMore:'{n} more. Type a more exact word to narrow it down.',
   nTitle:'Newest on the Drive',snap:'Drive and LMS data were taken on 19 December 2026. The folders and links stay live, but deadlines can change, so check them on the LMS.',
   mTitle:'Mainstream drives',mLead:'Everything on the earlier Mainstream classes\' drives, sorted by course. Every file opens on its own.',msOther:'Other courses',msSum:'{n} files from {g} folders',msBox:'From the Mainstream drives',foot:'If a folder is missing or a link won’t open for you, contact the materials coordinator.'}
 };
@@ -479,10 +497,42 @@ function list(){
   const q=st.q.trim().toLowerCase();
   return q?S.filter(c=>[c.en,c.ar,SHORT[c.id],LMS[c.id]?.code].join(' ').toLowerCase().includes(q)):S;
 }
+function hits(q){
+  const ql=q.trim().toLowerCase();
+  const ws=ql.split(/\s+/).filter(Boolean),has=t=>{t=t.toLowerCase();return ws.every(w=>t.includes(w))};
+  return q.trim().length>=2?[...FFLAT.filter(x=>has([SHORT[x.c],LMS[x.c]?.code,'final exam',x.l,x.g].join(' '))).map(x=>({...x,fin:1,nm:x.l})),...LFLAT.filter(x=>has(x.nm+' '+SHORT[x.c])),...FLAT.filter(x=>has([x.nm,SHORT[x.c],x.p].join(' '))),...MSFLAT.filter(x=>has([x.nm,SHORT[x.c]||'','mainstream',x.g,x.p].join(' '))).map(x=>({...x,ms:1}))]:[];
+}
+const hl=t=>{let h=esc(t);const ws=st.q.trim().split(/\s+/).filter(w=>w.length>0).map(w=>esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));if(ws.length)h=h.replace(new RegExp('('+ws.join('|')+')','gi'),'<mark>$1</mark>');return h};
+let sgI=-1;
+function sugHide(){$('sug').hidden=true;$('q').setAttribute('aria-expanded','false');$('q').removeAttribute('aria-activedescendant');sgI=-1}
+function sugg(){
+  const box=$('sug'),q=st.q.trim();
+  if(!q||document.activeElement!==$('q'))return sugHide();
+  const ws=q.toLowerCase().split(/\s+/).filter(Boolean),inN=t=>{t=String(t).toLowerCase();return ws.every(w=>t.includes(w))};
+  const cs=S.filter(c=>inN([c.en,c.ar,SHORT[c.id],LMS[c.id]?.code].join(' '))).slice(0,3);
+  const all=hits(q),cat=x=>x.fin?0:x.u?1:x.ms?3:2;
+  const sc=x=>{const nm=(x.fin?x.l+' '+SHORT[x.c]+' final':x.nm+' '+(SHORT[x.c]||'')).toLowerCase();return (inN(nm)?0:4)+(nm.startsWith(ws[0])?0:1)};
+  const srt=all.map((x,i)=>({x,i,s:sc(x)})).sort((a,b)=>a.s-b.s||cat(a.x)-cat(b.x)||a.i-b.i).map(o=>o.x),lim=cs.length?6:8,per={},top=[];
+  for(const x of srt){if(top.length>=lim)break;if((per[x.c]=(per[x.c]||0)+1)<=2)top.push(x)}
+  for(const x of srt){if(top.length>=lim)break;if(!top.includes(x))top.push(x)}
+  const fin=top.filter(x=>x.fin),oth=top.filter(x=>!x.fin);
+  let h='',n=0;const id=()=>'sg-'+(n++);
+  if(cs.length)h+=`<h4>${esc(L('sgC'))}</h4>`+cs.map(c=>`<a class="si" role="option" id="${id()}" href="#${esc(c.id)}" data-go="${esc(c.id)}"><span class="tx"><b class="ltr">${hl(c.en)}</b><small>${esc(c.ar)} · <span class="ltr">${esc(LMS[c.id]?.code||'')}</span></small></span><span class="pl c">${esc(L('sgCourse'))}</span></a>`).join('');
+  if(fin.length)h+=`<h4>${esc(L('sgF'))}</h4>`+fin.map(x=>`<a class="si" role="option" id="${id()}" href="${esc(file(x.id||x.as[0]?.[1]))}" target="_blank" rel="noopener"><span class="tx"><b class="ltr">${esc(SHORT[x.c])} · ${hl(x.l)}</b><small>${esc(gname(x.g))}${realA(x.as).length&&x.id?' · '+esc(alab('Answer'))+' ✓':''}</small></span><span class="pl f">${esc(L('finTag'))}</span></a>`).join('');
+  if(oth.length)h+=`<h4>${esc(L('sgD'))}</h4>`+oth.map(x=>x.u?`<a class="si" role="option" id="${id()}" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="tx"><b class="ltr">${hl(x.nm)}</b><small>${esc(SHORT[x.c])} · LMS · ${esc(x.g)}</small></span><span class="pl">LMS</span></a>`:`<a class="si" role="option" id="${id()}" href="${esc(fileU(x.id,x.kd))}" target="_blank" rel="noopener"><span class="tx"><b class="ltr">${hl(x.nm)}</b><small>${esc(SHORT[x.c]||L('msOther'))} · ${x.ms?'Mainstream · '+esc(x.g):esc(L(x.k))}${x.p?' · '+esc(x.p):''}</small></span><span class="pl">${esc(L('kt_'+x.kd))}</span></a>`).join('');
+  const tot=cs.length+all.length;
+  if(!tot)h=`<div class="sg0">${esc(L('sgNone'))}</div>`;
+  else if(all.length>top.length)h+=`<a class="sa" role="option" id="${id()}" href="#browse" data-sall="1">${esc(fmt('sgAll',all.length))}</a>`;
+  box.innerHTML=h;box.hidden=false;sgI=-1;$('q').setAttribute('aria-expanded','true');$('q').removeAttribute('aria-activedescendant');box.scrollTop=0;
+}
+function sgMove(d){
+  const xs=[...$('sug').querySelectorAll('[role=option]')];if(!xs.length)return;
+  xs[sgI]?.classList.remove('on');sgI=(sgI+1+d+xs.length+1)%(xs.length+1)-1;
+  const el=xs[sgI];if(el){el.classList.add('on');el.scrollIntoView({block:'nearest'});$('q').setAttribute('aria-activedescendant',el.id)}else $('q').removeAttribute('aria-activedescendant');
+}
 function render(){
   const q=st.q.trim(),r=list(),D=dues(),ql=q.toLowerCase();
-  const ws=ql.split(/\s+/).filter(Boolean),has=t=>{t=t.toLowerCase();return ws.every(w=>t.includes(w))};
-  const fq=q.length>=2?[...FFLAT.filter(x=>has([SHORT[x.c],LMS[x.c]?.code,'final exam',x.l,x.g].join(' '))).map(x=>({...x,fin:1,nm:x.l})),...LFLAT.filter(x=>has(x.nm+' '+SHORT[x.c])),...FLAT.filter(x=>has([x.nm,SHORT[x.c],x.p].join(' '))),...MSFLAT.filter(x=>has([x.nm,SHORT[x.c]||'','mainstream',x.g,x.p].join(' '))).map(x=>({...x,ms:1}))]:[];
+  const fq=hits(q);
   $('res').textContent=fmt(q?'resq':'res',r.length);
   $('fres').innerHTML=fq.length?`<h3>${esc(fmt('fTitle',fq.length))}</h3><ul class="it">${fq.slice(0,40).map(x=>`<li>${x.fin?A(file(x.id||x.as[0]?.[1]),`<span class="nm"><span class="ltr">${esc(SHORT[x.c])} · ${esc(x.l)}</span><small class="fp">${esc(L('finTitle'))} · ${esc(gname(x.g))}${realA(x.as).length&&x.id?' · '+esc(alab('Answer'))+' ✓':''}</small></span><span class="tg a">${esc(L('finTag'))}</span>`):x.u?A(x.u,`<span class="nm"><span class="ltr">${esc(x.nm)}</span><small class="fp">${esc(SHORT[x.c])} · LMS · ${esc(x.g)}</small></span><span class="tg ${x.t}">LMS · ${esc(L('ty_'+x.t))}</span>`):A(fileU(x.id,x.kd),`<span class="nm"><span class="ltr">${esc(x.nm)}</span><small class="fp">${esc(SHORT[x.c]||L('msOther'))} · ${x.ms?'Mainstream · '+esc(x.g):esc(L(x.k))}${x.p?' · '+esc(x.p):''}</small></span><span class="tg">${esc(L('kt_'+x.kd))}</span>`)}</li>`).join('')}</ul>${fq.length>40?`<p class="note">${esc(fmt('fMore',fq.length-40))}</p>`:''}`:'';
   $('grid').innerHTML=r.length?r.map(c=>{
@@ -545,7 +595,17 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape')return close();
   const p=e.target.closest?.('.pin[data-id]');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(p.dataset.id,p)}
 });
-$('q').addEventListener('input',e=>{st.q=e.target.value;render()});
+$('q').addEventListener('input',e=>{st.q=e.target.value;render();sugg()});
+$('q').addEventListener('focus',sugg);
+$('q').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('q'))sugHide()},150));
+$('q').addEventListener('keydown',e=>{
+  if($('sug').hidden&&e.key==='ArrowDown'){sugg();return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sgMove(e.key==='ArrowDown'?1:-1)}
+  else if(e.key==='Enter'){const el=$('sug').querySelectorAll('[role=option]')[sgI];if(el){e.preventDefault();el.click()}else if(st.q.trim()){e.preventDefault();sugHide();$('browse').scrollIntoView({behavior:'smooth'})}}
+  else if(e.key==='Escape'&&!$('sug').hidden){e.preventDefault();e.stopPropagation();sugHide()}
+});
+$('sug').addEventListener('mousedown',e=>e.preventDefault());
+$('sug').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.sall){e.preventDefault();$('browse').scrollIntoView({behavior:'smooth'})}sugHide();if(a.target==='_blank')$('q').blur()});
 addEventListener('hashchange',fromHash);
 addEventListener('claude:export',e=>e.detail.setRows('#grid',S.flatMap(c=>[...FLAT.filter(x=>x.c===c.id).map(x=>({Course:c.en,Code:LMS[c.id]?.code||'',Source:'Drive',Section:T.en[x.k],Item:(x.p?x.p+' / ':'')+x.nm,Files:'',Due:'',Link:fileU(x.id,x.kd)})),...(EXT[c.id]||[]).flatMap(([n,src,u,fs])=>fs.map(([fn])=>({Course:c.en,Code:LMS[c.id]?.code||'',Source:src,Section:n,Item:fn,Files:'',Due:'',Link:u}))),...FFLAT.filter(x=>x.c===c.id).map(x=>({Course:c.en,Code:LMS[c.id]?.code||'',Source:'Final exams',Section:x.g==='extras'?'Collections & extra answers':x.g,Item:x.l,Files:'',Due:'',Link:[x.id?file(x.id):'',...x.as.map(a=>a[0]+': '+file(a[1]))].filter(Boolean).join(' | ')})),...(LMS[c.id]?.g||[]).flatMap(([gn,xs])=>xs.map(([n,t,id,due,k])=>({Course:c.en,Code:LMS[c.id].code,Source:'LMS',Section:gn,Item:n,Files:k||'',Due:due||'',Link:t==='x'?lmsC(LMS[c.id].c):lmsI(t,id)})))])));
 
