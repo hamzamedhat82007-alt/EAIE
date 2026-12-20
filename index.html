@@ -28,6 +28,50 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
 h2.sec{font-size:clamp(26px,3.4vw,36px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
+<style>
+/* ---------- look & feel ---------- */
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body .hero{position:relative;isolation:isolate;background-color:#0b1d8f;background-image:radial-gradient(rgba(255,255,255,.11) 1.2px,transparent 1.4px),radial-gradient(60% 70% at 85% 30%,rgba(124,58,237,.55),transparent 70%),radial-gradient(50% 60% at 10% 90%,rgba(255,106,43,.28),transparent 70%),linear-gradient(135deg,#0a1a7a 0%,#1240e0 55%,#3b2bd1 100%);background-size:22px 22px,auto,auto,auto}
+body .hero h1{background:linear-gradient(95deg,#fff 30%,#c9d6ff 65%,#ffc7a8);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+.term{box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+.srch input{transition:box-shadow .2s,transform .2s}
+.srch input:focus{outline:none;box-shadow:0 0 0 4px rgba(255,170,120,.55),0 14px 40px rgba(3,12,60,.45)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:600;color:#fff;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);transition:background .15s,transform .15s}
+.cta a:first-child{background:#fff;color:#1240e0;border-color:#fff}
+.cta a:hover{transform:translateY(-2px);background:rgba(255,255,255,.22)}.cta a:first-child:hover{background:#fff}
+:dir(rtl) .cta .ar{display:inline-block;transform:scaleX(-1)}
+body .chip{filter:drop-shadow(0 24px 40px rgba(2,8,50,.45))}
+.chip .pulse{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;filter:drop-shadow(0 0 6px #fff);animation:pulse var(--d,2.6s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes pulse{from{stroke-dashoffset:var(--L)}to{stroke-dashoffset:0}}
+body .chip .pin .pad{transition:fill .15s,r .15s}
+.chip .pin:hover .pad{r:17px}
+body .stats>div{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+body .stats{border-top:0}
+h2.sec::before{content:"";display:block;width:46px;height:5px;border-radius:9px;background:linear-gradient(90deg,var(--co),#7c3aed,#ff6a2b);margin-bottom:14px}
+.snav{position:fixed;inset:0 0 auto;z-index:9;transform:translateY(-110%);transition:transform .25s;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--ln)}
+.snav.on{transform:none}
+.snw{max-width:1240px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.sb{display:inline-flex;align-items:center;gap:8px;font:700 18px var(--hd);text-decoration:none;color:var(--coT);flex:none}.sb svg{width:30px;height:30px}
+.sl{display:flex;gap:4px;margin-inline-start:auto}
+.sl a{white-space:nowrap;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;color:var(--mu)}
+.sl a:hover,.sl a.cur{background:var(--pale);color:var(--ink)}
+@media(max-width:700px){.sb{display:none}.sl{margin:0}}
+body .dl a{transition:transform .15s,box-shadow .15s,border-color .15s}
+body .dl a:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(18,64,224,.14)}
+body .dl a.urg{background:linear-gradient(135deg,#ff8a4c,#ff5a1f);box-shadow:0 10px 26px rgba(255,90,31,.3)}
+body .card{border-top:5px solid var(--k,var(--co));transition:transform .2s,box-shadow .2s,border-color .2s}
+body .card:hover{transform:translateY(-4px);border-color:var(--k);box-shadow:0 18px 40px color-mix(in srgb,var(--k) 22%,transparent)}
+.card .open{background:linear-gradient(180deg,color-mix(in srgb,var(--k) 9%,transparent),transparent)}
+.card .code,.card .more{color:light-dark(var(--k),color-mix(in srgb,var(--k) 55%,#fff))}
+.card .row a:hover{background:var(--k)}
+body .ql a{transition:transform .15s,border-color .15s,box-shadow .15s}
+body .ql a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(18,64,224,.1)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.chip .pulse{display:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
@@ -67,7 +111,7 @@ h2.sec{font-size:clamp(26px,3.4vw,36px)}
 .sa:hover,.sa.on{background:#eef2ff}
 .sg0{padding:14px 12px;color:#596075}
 </style>
-<section class="band hero"><div class="wrap">
+<section class="band hero" id="top-hero"><div class="wrap">
   <header class="top">
     <span class="brand ltr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><g fill="#fff"><rect x="19.8" y="6" width="4.4" height="9" rx="2.2"/><rect x="19.8" y="49" width="4.4" height="9" rx="2.2"/><rect x="6" y="19.8" width="9" height="4.4" rx="2.2"/><rect x="49" y="19.8" width="9" height="4.4" rx="2.2"/><rect x="29.8" y="6" width="4.4" height="9" rx="2.2"/><rect x="29.8" y="49" width="4.4" height="9" rx="2.2"/><rect x="6" y="29.8" width="9" height="4.4" rx="2.2"/><rect x="49" y="29.8" width="9" height="4.4" rx="2.2"/><rect x="39.8" y="6" width="4.4" height="9" rx="2.2"/><rect x="39.8" y="49" width="4.4" height="9" rx="2.2"/><rect x="6" y="39.8" width="9" height="4.4" rx="2.2"/><rect x="49" y="39.8" width="9" height="4.4" rx="2.2"/></g><rect x="13" y="13" width="38" height="38" rx="9" fill="#fff"/><path d="M23.5 22.5V41.5M23.5 22.5H35M23.5 32H31M23.5 41.5H35" fill="none" stroke="#1240e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.5" cy="22.5" r="3.5" fill="#1240e0"/><circle cx="38.5" cy="41.5" r="3.5" fill="#1240e0"/><circle cx="34.5" cy="32" r="3.5" fill="#ff6a2b"/></svg>EAIE</span>
     <span class="dept" data-t="dept">Electronics & AI Engineering</span>
@@ -84,6 +128,7 @@ h2.sec{font-size:clamp(26px,3.4vw,36px)}
       <div class="sw"><label class="srch"><span class="sr" data-t="sl">Search for a course or file</span>
         <input id="q" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="sug" aria-expanded="false" data-tp="sp" placeholder="Search a course or file… e.g. Sheet 5 or ELE231"></label>
         <div id="sug" class="sug" role="listbox" hidden></div></div>
+      <div class="cta"><a href="#finals-all" data-fgo=""><span data-t="qlFin">Final exams</span> <span class="ar" aria-hidden="true">→</span></a><a href="#calendar"><span data-t="calTitle">LMS calendar</span> <span aria-hidden="true">↓</span></a><a href="#browse"><span data-t="cTitle">Courses</span> <span aria-hidden="true">↓</span></a></div>
     </div>
 
 <style>
@@ -162,9 +207,56 @@ h2.sec{font-size:clamp(26px,3.4vw,36px)}
 .dl a.urg .when,.dl a.urg .tm,.dl a.urg small{color:#1a0800}
 .none{padding:28px;border-radius:16px;border:1.5px dashed var(--ln);color:var(--mu);text-align:center}
 </style>
-<section class="band"><div class="wrap">
+<nav class="snav" id="snav" aria-label="Sections"><div class="snw"><a class="sb ltr" href="#top-hero"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="13" width="38" height="38" rx="9" fill="currentColor"/><path d="M23.5 22.5V41.5M23.5 22.5H35M23.5 32H31M23.5 41.5H35" fill="none" stroke="var(--bg)" stroke-width="4" stroke-linecap="round"/></svg>EAIE</a><div class="sl"><a href="#due" data-t="dTitle">Coming up</a><a href="#calendar" data-t="calTitle">LMS calendar</a><a href="#browse" data-t="cTitle">Courses</a><a href="#finals-all" data-fgo="" data-t="qlFin">Final exams</a><a href="#mainstream" data-t="mTitle">Mainstream drives</a></div></div></nav>
+<section class="band" id="due"><div class="wrap">
   <div class="dh"><div><h2 class="sec" data-t="dTitle">Coming up</h2><p data-t="dLead">Upcoming LMS submissions, soonest first.</p></div></div>
   <div class="dl" id="dl"></div>
+</div></section>
+
+<style>
+.cal{margin-top:18px;border:1.5px solid var(--ln);border-radius:18px;overflow:hidden}
+.cbar{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1.5px solid var(--ln)}
+.cbar h3{font-size:clamp(16px,4.6vw,20px);margin-inline-end:auto;white-space:nowrap}
+.cbar button{border:1.5px solid var(--ln);background:none;border-radius:10px;padding:6px 12px;font-weight:600}
+.cbar button:hover{border-color:var(--co)}
+.cbar .nav{width:38px;padding:6px 0;font-size:18px;line-height:1}
+:dir(rtl) .cbar .nav{transform:scaleX(-1)}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cg .wd{padding:8px 6px;font-size:12px;font-weight:600;color:var(--mu);text-align:center;text-transform:uppercase;letter-spacing:.04em}
+.cd{min-height:96px;padding:6px;border-top:1px solid var(--ln);border-inline-start:1px solid var(--ln);background:none;border-radius:0;border-inline-end:0;border-bottom:0;text-align:start;display:flex;flex-direction:column;gap:3px;font:inherit;color:inherit}
+.cd:nth-child(7n+8){border-inline-start:0}
+.cd.out{color:var(--mu);opacity:.45}
+.cd:hover{background:var(--pale)}
+.cd .n{font-size:13px;font-weight:600;width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
+.cd.td .n{background:var(--co);color:#fff}
+.cd.sel{background:var(--pale);box-shadow:inset 0 0 0 2px var(--co)}
+.cd .ev{display:block;font-size:11.5px;line-height:1.3;padding:2px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--k) 16%,transparent);border-inline-start:3px solid var(--k)}
+.cd .ev.cl{background:none;color:var(--mu)}
+.cd .mr{font-size:11px;color:var(--mu);padding-inline-start:6px}
+.cd .dots{display:none;gap:3px;flex-wrap:wrap}
+.cd .dots i{width:7px;height:7px;border-radius:50%;background:var(--k)}
+.cleg{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 14px;border-top:1.5px solid var(--ln);font-size:13px;color:var(--mu)}
+.cleg span{display:inline-flex;align-items:center;gap:6px}.cleg i{width:10px;height:10px;border-radius:3px;background:var(--k)}
+.cday{margin-top:16px}
+.cday h3{font-size:18px;margin-bottom:10px}
+.cday ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cday a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;padding:12px 16px;border-radius:12px;border:1.5px solid var(--ln);text-decoration:none;border-inline-start:5px solid var(--k)}
+.cday a:hover{border-color:var(--co);border-inline-start-color:var(--k)}
+.cday time{grid-row:1/3;font-weight:600;color:var(--coT);font-size:14px;white-space:nowrap}
+.cday b{font-weight:600;overflow-wrap:anywhere}.cday small{color:var(--mu);font-size:13px}
+.cday .none{padding:14px 16px;border-radius:12px;border:1.5px dashed var(--ln);color:var(--mu)}
+@media (max-width:640px){.cd{min-height:58px;align-items:center;padding:4px 2px}.cd .ev,.cd .mr{display:none}.cd .dots{display:flex;justify-content:center}.cg .wd{font-size:10px;padding:6px 2px}}
+</style>
+<section class="band" id="calendar"><div class="wrap">
+  <h2 class="sec" data-t="calTitle">LMS calendar</h2>
+  <p class="res" data-t="calLead" style="margin-bottom:0">Every submission and class on the LMS calendar. Tap a day to see what is on it.</p>
+  <div class="cal">
+    <div class="cbar"><h3 id="cmon"></h3><button type="button" class="nav" data-cm="-1" aria-label="Previous month">‹</button><button type="button" data-cm="0" data-t="calToday">Today</button><button type="button" class="nav" data-cm="1" aria-label="Next month">›</button></div>
+    <div class="cg" id="cgrid"></div>
+    <div class="cleg" id="cleg"></div>
+  </div>
+  <div class="cday" id="cday" aria-live="polite"></div>
+  <p class="snap" data-t="snap">Drive and LMS data were taken on 20 December 2026. The folders and links stay live, but deadlines can change, so check them on the LMS.</p>
 </div></section>
 
 <style>
@@ -226,12 +318,20 @@ h2.sec{font-size:clamp(26px,3.4vw,36px)}
 .fa a:hover{filter:brightness(1.1)}
 .fa .na{font-size:13px;color:var(--mu);padding:0 4px}
 </style>
+<style>
+.ftz{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-top:18px}
+.ftz a{display:grid;gap:4px;padding:16px 18px;border-radius:16px;border:1.5px solid var(--ln);text-decoration:none;border-top:5px solid var(--k);transition:border-color .15s,transform .15s}
+.ftz a:hover{border-color:var(--k);transform:translateY(-2px)}
+.ftz b{font:600 18px var(--hd)}.ftz small{color:var(--mu);font-size:14px}
+.ftz .n{font:600 30px/1.1 var(--hd);color:var(--k)}
+.fgo{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--co);color:#fff;font-weight:600;text-decoration:none}
+.fgo:hover{filter:brightness(1.1)}
+</style>
 <section class="band" id="finals"><div class="wrap">
   <h2 class="sec" data-t="finTitle">Final exams</h2>
   <p class="res" data-t="finLead" style="margin-bottom:0">Past finals for every course from all the drives, grouped by program, newest first. When an answer exists, it sits right next to its exam.</p>
-  <div class="fch" id="fchips" role="group" aria-label="Course"></div>
-  <p class="res" id="fsum"></p>
-  <div class="fbody" id="fbody"></div>
+  <div class="ftz" id="ftz"></div>
+  <a class="fgo" href="#finals-all"><span data-t="finOpen">Open the final exams page</span> <span aria-hidden="true" class="ar">→</span></a>
 </div></section>
 
 <style>
@@ -242,58 +342,14 @@ h2.sec{font-size:clamp(26px,3.4vw,36px)}
 .nl time{grid-row:1/3;grid-column:2;font-size:14px;font-weight:600;white-space:nowrap;color:var(--coT)}
 .snap{margin:16px 0 0;font-size:13px;color:var(--mu)}
 </style>
-<style>
-.cal{margin-top:18px;border:1.5px solid var(--ln);border-radius:18px;overflow:hidden}
-.cbar{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1.5px solid var(--ln)}
-.cbar h3{font-size:clamp(16px,4.6vw,20px);margin-inline-end:auto;white-space:nowrap}
-.cbar button{border:1.5px solid var(--ln);background:none;border-radius:10px;padding:6px 12px;font-weight:600}
-.cbar button:hover{border-color:var(--co)}
-.cbar .nav{width:38px;padding:6px 0;font-size:18px;line-height:1}
-:dir(rtl) .cbar .nav{transform:scaleX(-1)}
-.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.cg .wd{padding:8px 6px;font-size:12px;font-weight:600;color:var(--mu);text-align:center;text-transform:uppercase;letter-spacing:.04em}
-.cd{min-height:96px;padding:6px;border-top:1px solid var(--ln);border-inline-start:1px solid var(--ln);background:none;border-radius:0;border-inline-end:0;border-bottom:0;text-align:start;display:flex;flex-direction:column;gap:3px;font:inherit;color:inherit}
-.cd:nth-child(7n+8){border-inline-start:0}
-.cd.out{color:var(--mu);opacity:.45}
-.cd:hover{background:var(--pale)}
-.cd .n{font-size:13px;font-weight:600;width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
-.cd.td .n{background:var(--co);color:#fff}
-.cd.sel{background:var(--pale);box-shadow:inset 0 0 0 2px var(--co)}
-.cd .ev{display:block;font-size:11.5px;line-height:1.3;padding:2px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--k) 16%,transparent);border-inline-start:3px solid var(--k)}
-.cd .ev.cl{background:none;color:var(--mu)}
-.cd .mr{font-size:11px;color:var(--mu);padding-inline-start:6px}
-.cd .dots{display:none;gap:3px;flex-wrap:wrap}
-.cd .dots i{width:7px;height:7px;border-radius:50%;background:var(--k)}
-.cleg{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 14px;border-top:1.5px solid var(--ln);font-size:13px;color:var(--mu)}
-.cleg span{display:inline-flex;align-items:center;gap:6px}.cleg i{width:10px;height:10px;border-radius:3px;background:var(--k)}
-.cday{margin-top:16px}
-.cday h3{font-size:18px;margin-bottom:10px}
-.cday ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.cday a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;padding:12px 16px;border-radius:12px;border:1.5px solid var(--ln);text-decoration:none;border-inline-start:5px solid var(--k)}
-.cday a:hover{border-color:var(--co);border-inline-start-color:var(--k)}
-.cday time{grid-row:1/3;font-weight:600;color:var(--coT);font-size:14px;white-space:nowrap}
-.cday b{font-weight:600;overflow-wrap:anywhere}.cday small{color:var(--mu);font-size:13px}
-.cday .none{padding:14px 16px;border-radius:12px;border:1.5px dashed var(--ln);color:var(--mu)}
-@media (max-width:640px){.cd{min-height:58px;align-items:center;padding:4px 2px}.cd .ev,.cd .mr{display:none}.cd .dots{display:flex;justify-content:center}.cg .wd{font-size:10px;padding:6px 2px}}
-</style>
-<section class="band" id="calendar"><div class="wrap">
-  <h2 class="sec" data-t="calTitle">LMS calendar</h2>
-  <p class="res" data-t="calLead" style="margin-bottom:0">Every submission and class on the LMS calendar. Tap a day to see what is on it.</p>
-  <div class="cal">
-    <div class="cbar"><h3 id="cmon"></h3><button type="button" class="nav" data-cm="-1" aria-label="Previous month">‹</button><button type="button" data-cm="0" data-t="calToday">Today</button><button type="button" class="nav" data-cm="1" aria-label="Next month">›</button></div>
-    <div class="cg" id="cgrid"></div>
-    <div class="cleg" id="cleg"></div>
-  </div>
-  <div class="cday" id="cday" aria-live="polite"></div>
-  <p class="snap" data-t="snap">Drive and LMS data were taken on 20 December 2026. The folders and links stay live, but deadlines can change, so check them on the LMS.</p>
-</div></section>
+
 
 <style>
 .ms p{margin:6px 0 16px;color:var(--mu)}
 .ft{padding-block:24px;background:var(--co);color:#dfe6ff;font-size:14px}
 .fw{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.fw .fb{display:inline-flex;align-items:center;gap:8px;font:700 17px var(--hd);color:#fff}.fw .fb svg{width:28px;height:28px}
 </style>
-<section class="band ms"><div class="wrap">
+<section class="band ms" id="mainstream"><div class="wrap">
   <h2 class="sec" data-t="mTitle">Mainstream drives</h2>
   <p data-t="mLead">Everything on the earlier Mainstream classes' drives, sorted by course. Every file opens on its own.</p>
   <div class="fch" id="mchips" role="group" aria-label="Course"></div>
@@ -303,25 +359,44 @@ h2.sec{font-size:clamp(26px,3.4vw,36px)}
 <footer class="band ft"><div class="wrap fw"><span class="fb ltr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><g fill="#fff"><rect x="19.8" y="6" width="4.4" height="9" rx="2.2"/><rect x="19.8" y="49" width="4.4" height="9" rx="2.2"/><rect x="6" y="19.8" width="9" height="4.4" rx="2.2"/><rect x="49" y="19.8" width="9" height="4.4" rx="2.2"/><rect x="29.8" y="6" width="4.4" height="9" rx="2.2"/><rect x="29.8" y="49" width="4.4" height="9" rx="2.2"/><rect x="6" y="29.8" width="9" height="4.4" rx="2.2"/><rect x="49" y="29.8" width="9" height="4.4" rx="2.2"/><rect x="39.8" y="6" width="4.4" height="9" rx="2.2"/><rect x="39.8" y="49" width="4.4" height="9" rx="2.2"/><rect x="6" y="39.8" width="9" height="4.4" rx="2.2"/><rect x="49" y="39.8" width="9" height="4.4" rx="2.2"/></g><rect x="13" y="13" width="38" height="38" rx="9" fill="#fff"/><path d="M23.5 22.5V41.5M23.5 22.5H35M23.5 32H31M23.5 41.5H35" fill="none" stroke="#1240e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.5" cy="22.5" r="3.5" fill="#1240e0"/><circle cx="38.5" cy="41.5" r="3.5" fill="#1240e0"/><circle cx="34.5" cy="32" r="3.5" fill="#ff6a2b"/></svg>EAIE</span><span data-t="foot">If a folder is missing or a link won’t open for you, contact the materials coordinator.</span></div></footer>
 
 <style>
-.ov{position:fixed;inset:0;background:rgba(5,10,35,.55);z-index:10;display:flex;justify-content:flex-end}
+.ov{position:fixed;inset:0;background:var(--bg);z-index:10;display:block}
 .ov[hidden]{display:none}
-.pane{width:min(600px,100%);height:100%;overflow-y:auto;background:var(--bg);box-shadow:0 0 50px rgba(0,0,0,.3)}
-.ph{background:var(--co);color:#fff;padding:20px 24px 0;display:grid;gap:8px;background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.4px);background-size:22px 22px}
+.pane{width:100%;height:100%;overflow-y:auto;background:var(--bg)}
+.ph>*{max-width:980px;width:100%;margin-inline:auto}
+.pb{max-width:calc(980px + 2*max(24px,5vw));width:100%;margin-inline:auto}
+.ph{--k:var(--co);background-color:var(--k)!important}
+.bk{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #fff;background:none;color:#fff;min-height:42px;padding:0 16px;border-radius:999px;font-weight:600;font-size:15px}
+.bk:hover{background:#fff;color:var(--k)}
+:dir(rtl) .bk .ar,:dir(rtl) .fgo .ar{display:inline-block;transform:scaleX(-1)}
+.ph{background:var(--co);color:#fff;padding:20px max(24px,5vw) 0;display:grid;gap:8px;background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.4px);background-size:22px 22px}
 .ph .row1{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .ph .meta{font-weight:600;font-size:14px;color:#dfe6ff}
 .x{border:1.5px solid #fff;background:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1;flex:none}
 .ph h2{font-size:clamp(24px,4vw,32px)}
-.ph p{margin:0;font-size:15px;color:#dfe6ff}
+.ph p{margin:0 auto;font-size:15px;color:#fff;opacity:.9}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #fff;text-decoration:none;font-weight:600;font-size:15px}
 .acts a:first-child{background:#fff;color:var(--co)}
 .tabs{display:flex;gap:4px;margin-top:14px}
 .tabs button{border:0;background:none;color:#dfe6ff;min-height:46px;padding:0 18px;border-radius:12px 12px 0 0;font-weight:600}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
-.pb{padding:20px 24px 32px;display:grid;gap:14px}
+.pb{padding:24px max(24px,5vw) 48px;display:grid;gap:12px;box-sizing:border-box}
 .note{margin:0;font-size:13px;color:var(--mu)}
 .box{border:1.5px solid var(--ln);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
 .box.z{border-style:dashed}
+details.box{padding:0;gap:0}
+details.box>summary{list-style:none;cursor:pointer;padding:12px 14px;border-radius:12px}
+details.box>summary::-webkit-details-marker{display:none}
+details.box>summary:hover{background:var(--pale)}
+details.box>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);margin:-4px 6px 0;transition:transform .2s}
+details.box[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details.box>summary h3{flex:1;align-items:center}
+details.box>:not(summary){margin:0 16px 16px}
+details.box[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.sico{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--k,var(--co)) 14%,transparent);color:var(--k,var(--co))}
+.sico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pb{--k:var(--co)}
+
 .bh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .bh h3{font-size:18px;display:flex;gap:8px;align-items:baseline}
 .bh h3 small{font:500 14px Inter,"IBM Plex Sans Arabic",sans-serif;color:var(--mu)}
@@ -360,7 +435,7 @@ h2.sec{font-size:clamp(26px,3.4vw,36px)}
 <div class="ov" id="ov" hidden>
   <div class="pane" role="dialog" aria-modal="true" aria-labelledby="dn">
     <div class="ph">
-      <div class="row1"><span class="meta ltr" id="dt"></span><button class="x" id="x" aria-label="Close">×</button></div>
+      <div class="row1"><button class="bk" id="x"><span class="ar" aria-hidden="true">←</span><span data-t="back">All courses</span></button><span class="meta ltr" id="dt"></span></div>
       <h2 id="dn" class="ltr" style="text-align:start"></h2>
       <p id="da"></p>
       <div class="acts" id="dlk"></div>
@@ -370,6 +445,52 @@ h2.sec{font-size:clamp(26px,3.4vw,36px)}
       </div>
     </div>
     <div class="pb" id="db"></div>
+  </div>
+</div>
+<style>
+.fpb{gap:14px}
+.ftool{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ftool input{flex:1 1 240px;min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid var(--ln);background:var(--bg)}
+.ftool input:focus{border-color:var(--k);outline:none}
+.ftog{min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid var(--ln);background:var(--bg);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.ftog[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
+.fst{display:flex;gap:10px;flex-wrap:wrap}
+.fst div{flex:1 1 140px;padding:12px 16px;border-radius:14px;background:var(--pale)}
+.fst b{display:block;font:600 26px/1.1 var(--hd);color:var(--k)}.fst span{font-size:13px;color:var(--mu)}
+.ph .fch{margin:14px auto 0;gap:6px}
+.ph .fch button{background:none;border-color:rgba(255,255,255,.55);color:#fff;min-height:40px}
+.ph .fch button b{color:#dfe6ff}
+.ph .fch button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--k)}
+.ph .fch button[aria-pressed=true] b{color:var(--k)}
+.ph .fch{padding-bottom:18px}
+table.fxt{width:calc(100% - 32px);border-collapse:collapse;font-size:15px}
+.fxt th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);font-weight:600;text-align:start;padding:6px 10px;border-bottom:1.5px solid var(--ln)}
+.fxt td{padding:10px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.fxt tr:last-child td{border-bottom:0}
+.fxt tbody tr:hover{background:var(--pale)}
+.fxt .yr{font-weight:600;white-space:nowrap}
+.fxt .tm{color:var(--mu);white-space:nowrap}
+.fxt td.ac{text-align:end}
+.fxt .fa{justify-content:flex-end}
+.fa a.ex{background:var(--k);border-color:var(--k)}
+.fa a.an{color:var(--k);border-color:var(--k)}
+.abadge{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--k) 14%,transparent);color:var(--k)}
+@media (max-width:640px){.abadge{display:none}.fxt,.fxt tbody{display:block}.fxt thead{display:none}.fxt tr{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--ln)}.fxt td{border:0;padding:0 4px}.fxt td.ac{grid-column:1/-1;text-align:start}.fxt .fa{justify-content:flex-start}}
+</style>
+<div class="ov" id="fov" hidden>
+  <div class="pane" role="dialog" aria-modal="true" aria-labelledby="fpn">
+    <div class="ph">
+      <div class="row1"><button class="bk" id="fx"><span class="ar" aria-hidden="true">←</span><span data-t="home">Home</span></button><span class="meta" data-t="finMeta">All courses · every drive</span></div>
+      <h2 id="fpn" data-t="finTitle">Final exams</h2>
+      <p data-t="finLead">Past finals for every course from all the drives, grouped by program, newest first. When an answer exists, it sits right next to its exam.</p>
+      <div class="fch" id="fchips" role="group" aria-label="Course"></div>
+    </div>
+    <div class="pb fpb" id="fpb">
+      <div class="fst" id="fst"></div>
+      <div class="ftool"><input id="fq" type="search" data-tp="finQ" placeholder="Filter by year or term… e.g. 2023 or Fall" autocomplete="off"><button type="button" class="ftog" id="fans" aria-pressed="false" data-t="finAns">With answers only</button></div>
+      <p class="res" id="fsum" style="margin:0"></p>
+      <div id="fbody" style="display:grid;gap:12px"></div>
+    </div>
   </div>
 </div>
 
@@ -448,7 +569,7 @@ const T={
   s_lec:'محاضرات',s_tut:'سكاشن وشيتات',s_lab:'لاب',s_asg:'أسايمنتات',s_exam:'امتحانات',s_mal:'ملازم',s_ref:'مراجع',s_old:'سنين فاتت',
   file:'ملف',zero:'لسه فاضي',openF:'افتح الفولدر ↗',notion:'Notion',drive:'الدرايف',onLms:'على الـ LMS',tDrv:'الملفات',
   ty_r:'ملف',ty_a:'تسليم',ty_f:'فولدر',ty_u:'لينك',ty_x:'مقفول',restr:'متاح لجروب معيّن بس',
-  deadlines:'مواعيد التسليم',sgC:'المواد',sgF:'امتحانات الفاينال',sgD:'الملفات',sgAll:'شوف كل النتايج ({n}) ↓',sgNone:'مفيش حاجة بالاسم ده. جرّب كلمة تانية',sgCourse:'مادة',closed:'خلص',lmsNote:'اللينكات دي بتفتح بحساب الـ LMS بتاعك.',drvNote:'كل ملف بيفتح لوحده على طول. الملفات متخزنة على جوجل درايف، فهتفتح في العارض بتاعه.',etc:'ملفات تانية',inDrv:'الفولدر على الدرايف ↗',kt_p:'PDF',kt_s:'Slides',kt_d:'Word',kt_v:'فيديو',kt_i:'صورة',kt_o:'ملف',kt_l:'فولدر',kt_k:'اختصار',fTitle:'{n} ملف فيه كلمة البحث، من الـ LMS والدرايف',revs:'مراجعات الفاينال',revLink:'المراجعة',revSum:'{n} مراجعة فاينال',noFin:'مفيش امتحانات فاينال سابقة على الدرايفات',finTitle:'الامتحانات الفاينال',finLead:'امتحانات الفاينال القديمة لكل مادة من كل الدرايفات، متقسمة حسب البرنامج، الأحدث الأول. ولو الامتحان ليه إجابة هتلاقيها جنبه على طول.',fOpen:'افتح',exam:'الامتحان',noAns:'من غير إجابة',finEmpty:'مفيش امتحانات فاينال للمادة دي على الدرايف لسه.',finSum:'{n} امتحان · {m} ليهم إجابات',extras:'تجميعات وإجابات زيادة',finCard:'{n} امتحان فاينال',qlFin:'الامتحانات الفاينال',qlFinS:'كل المواد',finTag:'فاينال',fMore:'و{n} كمان، اكتب كلمة أدق عشان تلاقي اللي عايزه.',
+  deadlines:'مواعيد التسليم',back:'كل المواد',sgC:'المواد',sgF:'امتحانات الفاينال',sgD:'الملفات',sgAll:'شوف كل النتايج ({n}) ↓',sgNone:'مفيش حاجة بالاسم ده. جرّب كلمة تانية',sgCourse:'مادة',closed:'خلص',lmsNote:'اللينكات دي بتفتح بحساب الـ LMS بتاعك.',drvNote:'كل ملف بيفتح لوحده على طول. الملفات متخزنة على جوجل درايف، فهتفتح في العارض بتاعه.',etc:'ملفات تانية',inDrv:'الفولدر على الدرايف ↗',kt_p:'PDF',kt_s:'Slides',kt_d:'Word',kt_v:'فيديو',kt_i:'صورة',kt_o:'ملف',kt_l:'فولدر',kt_k:'اختصار',fTitle:'{n} ملف فيه كلمة البحث، من الـ LMS والدرايف',revs:'مراجعات الفاينال',revLink:'المراجعة',revSum:'{n} مراجعة فاينال',noFin:'مفيش امتحانات فاينال سابقة على الدرايفات',finTitle:'الامتحانات الفاينال',finLead:'امتحانات الفاينال القديمة لكل مادة من كل الدرايفات، متقسمة حسب البرنامج، الأحدث الأول. ولو الامتحان ليه إجابة هتلاقيها جنبه على طول.',fOpen:'افتح',exam:'الامتحان',noAns:'من غير إجابة',finEmpty:'مفيش امتحانات فاينال للمادة دي على الدرايف لسه.',finSum:'{n} امتحان · {m} ليهم إجابات',extras:'تجميعات وإجابات زيادة',finCard:'{n} امتحان فاينال',finOpen:'افتح صفحة الامتحانات الفاينال',home:'الرئيسية',finMeta:'كل المواد · من كل الدرايفات',finQ:'فلتر بالسنة أو الترم… مثلًا 2023 أو Fall',finAns:'اللي ليها إجابة بس',thTerm:'الترم',thYear:'السنة',thFiles:'الملفات',stEx:'امتحان',stAn:'ليهم إجابة',stGr:'مجموعة',stRv:'مراجعة',finNone:'مفيش امتحان بالفلتر ده',withA:'{n} بإجابة',qlFin:'الامتحانات الفاينال',qlFinS:'كل المواد',finTag:'فاينال',fMore:'و{n} كمان، اكتب كلمة أدق عشان تلاقي اللي عايزه.',
   nTitle:'آخر الإضافات على الدرايف',calTitle:'تقويم الـ LMS',calLead:'كل التسليمات والمحاضرات اللي على تقويم الـ LMS. دوس على أي يوم تشوف فيه إيه.',calToday:'النهارده',calNone:'مفيش حاجة في اليوم ده',calClass:'محاضرة',calDue:'تسليم',snap:'بيانات الدرايف والـ LMS متاخدة يوم 20 ديسمبر 2026. الفولدرات واللينكات نفسها بتتحدث لوحدها، بس مواعيد التسليم ممكن تتغير، فاتأكد منها على الـ LMS.',
   mTitle:'درايفات Mainstream',mLead:'كل اللي على درايفات دفعات Mainstream اللي فاتت، متقسم على المواد. كل ملف بيفتح لوحده.',msOther:'مواد تانية',msSum:'{n} ملف من {g} فولدر',msBox:'من درايفات Mainstream',foot:'لو في فولدر ناقص أو لينك مش بيفتح معاك، كلّم مسؤول الماتريالز.'},
  en:{dept:'Electronics & AI Engineering',h1:'Everything for the term, on one page',lead:'Deadlines, LMS lectures and sheets, and Drive folders for every course. Tap a pin on the chip or pick a course below.',sl:'Search for a course or file',sp:'Search a course or file… e.g. Sheet 5 or ELE231',
@@ -461,7 +582,7 @@ const T={
   s_lec:'Lectures',s_tut:'Tutorials',s_lab:'Lab',s_asg:'Assignments',s_exam:'Exams',s_mal:'Malazem',s_ref:'References',s_old:'Past years',
   file:'files',zero:'Empty for now',openF:'Open folder ↗',notion:'Notion',drive:'Drive',onLms:'On the LMS',tDrv:'Files',
   ty_r:'File',ty_a:'Submit',ty_f:'Folder',ty_u:'Link',ty_x:'Locked',restr:'Only open to one group',
-  deadlines:'Deadlines',sgC:'Courses',sgF:'Final exams',sgD:'Files',sgAll:'See all {n} results ↓',sgNone:'Nothing matches that. Try another word',sgCourse:'Course',closed:'Closed',lmsNote:'These links open with your LMS login.',drvNote:'Each file opens on its own. They are stored on Google Drive, so they open in its viewer.',etc:'Other files',inDrv:'Folder on Drive ↗',kt_p:'PDF',kt_s:'Slides',kt_d:'Word',kt_v:'Video',kt_i:'Image',kt_o:'File',kt_l:'Folder',kt_k:'Shortcut',fTitle:'{n} files match, from the LMS and Drive',revs:'Final revision sheets',revLink:'Revision',revSum:'{n} final revision sheets',noFin:'No past final exams on the drives',finTitle:'Final exams',finLead:'Past finals for every course from all the drives, grouped by program, newest first. When an answer exists, it sits right next to its exam.',fOpen:'Open',exam:'Exam',noAns:'No answer',finEmpty:'No final exams for this course on the Drive yet.',finSum:'{n} exams · {m} with answers',extras:'Collections & extra answers',finCard:'{n} final exams',qlFin:'Final exams',qlFinS:'All courses',finTag:'Final',fMore:'{n} more. Type a more exact word to narrow it down.',
+  back:'All courses',deadlines:'Deadlines',sgC:'Courses',sgF:'Final exams',sgD:'Files',sgAll:'See all {n} results ↓',sgNone:'Nothing matches that. Try another word',sgCourse:'Course',closed:'Closed',lmsNote:'These links open with your LMS login.',drvNote:'Each file opens on its own. They are stored on Google Drive, so they open in its viewer.',etc:'Other files',inDrv:'Folder on Drive ↗',kt_p:'PDF',kt_s:'Slides',kt_d:'Word',kt_v:'Video',kt_i:'Image',kt_o:'File',kt_l:'Folder',kt_k:'Shortcut',fTitle:'{n} files match, from the LMS and Drive',revs:'Final revision sheets',revLink:'Revision',revSum:'{n} final revision sheets',noFin:'No past final exams on the drives',finTitle:'Final exams',finLead:'Past finals for every course from all the drives, grouped by program, newest first. When an answer exists, it sits right next to its exam.',fOpen:'Open',exam:'Exam',noAns:'No answer',finEmpty:'No final exams for this course on the Drive yet.',finSum:'{n} exams · {m} with answers',extras:'Collections & extra answers',finCard:'{n} final exams',finOpen:'Open the final exams page',home:'Home',finMeta:'All courses · every drive',finQ:'Filter by year or term… e.g. 2023 or Fall',finAns:'With answers only',thTerm:'Term',thYear:'Year',thFiles:'Files',stEx:'exams',stAn:'with answers',stGr:'groups',stRv:'revision sheets',finNone:'No exams match this filter',withA:'{n} with answers',qlFin:'Final exams',qlFinS:'All courses',finTag:'Final',fMore:'{n} more. Type a more exact word to narrow it down.',
   nTitle:'Newest on the Drive',calTitle:'LMS calendar',calLead:'Every submission and class on the LMS calendar. Tap a day to see what is on it.',calToday:'Today',calNone:'Nothing on this day',calClass:'Class',calDue:'Due',snap:'Drive and LMS data were taken on 20 December 2026. The folders and links stay live, but deadlines can change, so check them on the LMS.',
   mTitle:'Mainstream drives',mLead:'Everything on the earlier Mainstream classes\' drives, sorted by course. Every file opens on its own.',msOther:'Other courses',msSum:'{n} files from {g} folders',msBox:'From the Mainstream drives',foot:'If a folder is missing or a link won’t open for you, contact the materials coordinator.'}
 };
@@ -499,11 +620,26 @@ function msRender(){
   $('mbody').innerHTML=gs.length?gs.map(([g,n])=>`<div class="fg"><h3><span class="ltr">${esc(g)}</span> <small>${cntN(n)}</small></h3>${tree(n,'old',0)}</div>`).join(''):`<div class="none">${esc(L('finEmpty'))}</div>`;
 }
 function finRender(){
-  $('fchips').innerHTML=S.map(c=>`<button data-fin="${esc(c.id)}" aria-pressed="${st.fin===c.id}">${esc(SHORT[c.id])}<b>${finRows(c.id).length}</b></button>`).join('');
-  const gs=FIN[st.fin]||[],rs=finRows(st.fin);
-  $('fsum').textContent=(rs.length?L('finSum').replace('{n}',rs.length).replace('{m}',rs.filter(r=>realA(r[2]).length).length):L('noFin'))+(revN(st.fin)?' · '+L('revSum').replace('{n}',revN(st.fin)):'');
-  $('fbody').innerHTML=gs.length?gs.map(([g,rows])=>`<div class="fg"><h3><span class="ltr">${esc(gname(g))}</span> <small>${rows.length}</small></h3><ul class="fl">${rows.map(([l,id,as])=>`<li><span class="fy ltr">${esc(l)}</span><span class="fa">${id?A(file(id),esc(L(g==='revisions'?'revLink':g==='extras'?'fOpen':'exam'))+' ↗',g==='revisions'?'an':'ex'):''}${g==='revisions'?'':as.map(a=>A(file(a[1]),esc(alab(a[0]))+' ↗',isCp(a)?'cp':'an')).join('')+(g!=='extras'&&!realA(as).length?`<span class="na">${esc(L('noAns'))}</span>`:'')}</span></li>`).join('')}</ul></div>`).join(''):`<div class="none">${esc(L('finEmpty'))}</div>`;
+  const c=st.fin,k=CK[c];
+  $('fchips').innerHTML=S.map(x=>`<button data-fin="${esc(x.id)}" aria-pressed="${c===x.id}">${esc(SHORT[x.id])}<b>${finRows(x.id).length}</b></button>`).join('');
+  $('ftz').innerHTML=S.map(x=>{const r=finRows(x.id);return `<a href="#finals-${x.id}" style="--k:${CK[x.id]}"><span class="n">${r.length}</span><b>${esc(SHORT[x.id])}</b><small>${esc(fmt('withA',r.filter(y=>realA(y[2]).length).length))}${revN(x.id)?' · '+esc(L('revSum').replace('{n}',revN(x.id))):''}</small></a>`}).join('');
+  for(const e of [$('fov').querySelector('.ph'),$('fpb')])e.style.setProperty('--k',k);
+  const rs=finRows(c),gs=FIN[c]||[],q=(st.fq||'').trim().toLowerCase(),fa=!!st.fa;
+  $('fans').setAttribute('aria-pressed',fa);
+  $('fst').innerHTML=[[rs.length,'stEx'],[rs.filter(r=>realA(r[2]).length).length,'stAn'],[gs.filter(([g])=>g!=='extras'&&g!=='revisions').length,'stGr'],[revN(c),'stRv']].map(([n,l])=>`<div><b>${n}</b><span>${esc(L(l))}</span></div>`).join('');
+  const split=l=>{const m=String(l).match(/^(.*?)\s*((?:19|20)\d\d(?:\s*[\/–-]\s*\d{2,4})?)(.*)$/);return m?[(m[1]+' '+m[3]).trim()||'—',m[2]]:[l,'']};
+  let shown=0;
+  const html=gs.map(([g,rows])=>{
+    const rv=g==='revisions',ex=g==='extras';
+    const r=rows.filter(([l,id,as])=>(!q||(l+' '+gname(g)).toLowerCase().includes(q))&&(!fa||rv||ex||realA(as).length));
+    if(!r.length)return '';shown+=r.length;
+    const na=r.filter(x=>realA(x[2]).length).length;
+    return `<details class="box"${q||fa?' open':''}><summary class="bh"><h3>${ic(rv?'book':ex?'fold':/solved/i.test(g)?'asg':'exam')}<span class="ltr">${esc(gname(g))}</span> <small>${r.length}</small></h3>${!rv&&!ex&&na?`<span class="abadge">${esc(fmt('withA',na))}</span>`:''}</summary><table class="fxt"><thead><tr><th>${esc(L(rv||ex?'fOpen':'thTerm'))}</th><th>${esc(L('thYear'))}</th><th style="text-align:end">${esc(L('thFiles'))}</th></tr></thead><tbody>${r.map(([l,id,as])=>{const [t,y]=split(l);return `<tr><td class="tm ltr">${esc(t)}</td><td class="yr ltr">${esc(y||'')}</td><td class="ac"><span class="fa">${id?A(file(id),esc(L(rv?'revLink':ex?'fOpen':'exam'))+' ↗',rv?'an':'ex'):''}${rv?'':as.map(a=>A(file(a[1]),esc(alab(a[0]))+' ↗',isCp(a)?'cp':'an')).join('')+(!ex&&!realA(as).length?`<span class="na">${esc(L('noAns'))}</span>`:'')}</span></td></tr>`}).join('')}</tbody></table></details>`}).join('');
+  $('fsum').textContent=rs.length?L('finSum').replace('{n}',rs.length).replace('{m}',rs.filter(r=>realA(r[2]).length).length):L('noFin');
+  $('fbody').innerHTML=gs.length?(html||`<div class="none">${esc(L('finNone'))}</div>`):`<div class="none">${esc(L('finEmpty'))}</div>`;
 }
+function openFin(){finRender();$('fov').hidden=false;document.body.style.overflow='hidden';$('fov').querySelector('.pane').scrollTop=0;$('fx').focus({preventScroll:true});document.title=L('finTitle')+' · EAIE'}
+function closeFin(nohash){if($('fov').hidden)return;$('fov').hidden=true;document.body.style.overflow='';document.title=TTL;if(!nohash)location.hash='finals'}
 const rowsF=n=>n[0].length?`<ul class="it">${n[0].map(([nm,id,kd])=>`<li>${A(fileU(id,kd),`<span class="nm ltr">${esc(nm)}</span><span class="tg">${esc(L('kt_'+kd))}</span>`)}</li>`).join('')}</ul>`:'';
 function tree(n,k,d){return `<div class="fx">${rowsF(n)}${n[1].map(([sn,sub])=>{const c=cntN(sub);return `<details${k!=='old'&&d===0&&c>0&&c<=40?' open':''}><summary><span class="ltr">${esc(sn)}</span><small>${c}</small></summary>${c?tree(sub,k,d+1):`<p class="note" style="padding:0 12px 10px">${esc(L('zero'))}</p>`}</details>`}).join('')}</div>`}
 const tot=c=>TY.reduce((n,k)=>n+(c.m[k]?.n||0),0);
@@ -534,7 +670,7 @@ function fixed(){
   const g=[];for(const x of D.filter(x=>x.up)){const p=g.find(y=>y.c===x.c&&+y.d===+x.d);p?p.xs.push(x):g.push({c:x.c,d:x.d,xs:[x]})}
   $('dl').innerHTML=g.length?g.map(y=>{const urg=day0(y.d)-day0(new Date())<=2*864e5,f=y.xs[0],nm=y.xs.length>1?`${f.n} … ${y.xs.at(-1).n}`:f.n;
     return A(lmsI('a',f.id),`<span class="when">${esc(rel(y.d))}</span><span class="tm">${esc(tf(y.d))}</span><b class="ltr" style="text-align:start">${esc(nm)}</b><small>${esc(SHORT[y.c])} · <span class="ltr">${esc(LMS[y.c].code)}</span>${y.xs.length>1?' · '+esc(fmt('subN',y.xs.length)):''}</small>`,urg?'urg':'')}).join(''):`<div class="none">${esc(L('noDue'))}</div>`;
-  $('ql').innerHTML=`<a href="#finals" data-fgo=""><span><b>${esc(L('qlFin'))}</b><small>${esc(L('qlFinS'))}</small></span><i>↓</i></a>`+QL.map(([k,u,src])=>A(u,`<span><b>${esc(L(k))}</b><small>${esc(src)}</small></span><i>↗</i>`)).join('');
+  $('ql').innerHTML=`<a href="#finals-all" data-fgo=""><span><b>${esc(L('qlFin'))}</b><small>${esc(L('qlFinS'))}</small></span><i>→</i></a>`+QL.map(([k,u,src])=>A(u,`<span><b>${esc(L(k))}</b><small>${esc(src)}</small></span><i>↗</i>`)).join('');
 }
 function list(){
   const q=st.q.trim().toLowerCase();
@@ -582,21 +718,26 @@ function render(){
     const lm=LMS[c.id],it=items(c.id),nx=D.find(x=>x.c===c.id&&x.up);
     const drv=TY.filter(k=>c.m[k]?.n).map(k=>`<a href="#${esc(c.id)}" data-go="${esc(c.id)}" data-gt="drv" data-sec="${k}">${esc(L('s_'+k))} <b>${c.m[k].n}</b></a>`).join('');
     const lms=lm?A(lmsC(lm.c),`${esc(L('lmsPage'))} ↗`)+`<a href="#${esc(c.id)}" data-go="${esc(c.id)}">${esc(fmt('fileN',it.filter(x=>x[1]!=='a').reduce((n,x)=>n+(x[4]||1),0)))}</a><a href="#${esc(c.id)}" data-go="${esc(c.id)}">${esc(fmt('subsN',it.filter(x=>x[1]==='a').length))}</a>`:'';
-    return `<article class="card"><button class="open" data-id="${esc(c.id)}"><span class="code ltr">${esc(lm?.code||'')}</span><strong class="ltr" style="text-align:start">${esc(c.en)}</strong><span class="alt">${esc(c.ar)}</span>${nx?`<span class="nxt">${esc(L('nxt'))}<span class="ltr">${esc(nx.n)}</span> · ${esc(rel(nx.d))}</span>`:''}<span class="more">${esc(L('more'))}</span></button><div class="rows"><div class="row"><span class="src">LMS</span>${lms}</div><div class="row"><span class="src">Drive</span>${drv}</div>${msN(c.id)?`<div class="row"><span class="src">Mainstream</span><a href="#${esc(c.id)}" data-go="${esc(c.id)}" data-gt="drv" data-sec="ms">${esc(fmt('fileN',msN(c.id)))}</a></div>`:''}${finRows(c.id).length?`<div class="row"><span class="src">Finals</span><a href="#finals" data-fgo="${esc(c.id)}">${esc(fmt('finCard',finRows(c.id).length))} ↓</a></div>`:''}${(EXT[c.id]||[]).map(([n,src,u,fs])=>`<div class="row"><span class="src">${esc(src)}</span>${A(u,`<span class="ltr">${esc(n)}</span> <b>${fs.length}</b>`)}</div>`).join('')}</div></article>`;
+    return `<article class="card" style="--k:${CK[c.id]}"><button class="open" data-id="${esc(c.id)}"><span class="code ltr">${esc(lm?.code||'')}</span><strong class="ltr" style="text-align:start">${esc(c.en)}</strong><span class="alt">${esc(c.ar)}</span>${nx?`<span class="nxt">${esc(L('nxt'))}<span class="ltr">${esc(nx.n)}</span> · ${esc(rel(nx.d))}</span>`:''}<span class="more">${esc(L('more'))}</span></button><div class="rows"><div class="row"><span class="src">LMS</span>${lms}</div><div class="row"><span class="src">Drive</span>${drv}</div>${msN(c.id)?`<div class="row"><span class="src">Mainstream</span><a href="#${esc(c.id)}" data-go="${esc(c.id)}" data-gt="drv" data-sec="ms">${esc(fmt('fileN',msN(c.id)))}</a></div>`:''}${finRows(c.id).length?`<div class="row"><span class="src">Finals</span><a href="#finals-${esc(c.id)}" data-fgo="${esc(c.id)}">${esc(fmt('finCard',finRows(c.id).length))} →</a></div>`:''}${(EXT[c.id]||[]).map(([n,src,u,fs])=>`<div class="row"><span class="src">${esc(src)}</span>${A(u,`<span class="ltr">${esc(n)}</span> <b>${fs.length}</b>`)}</div>`).join('')}</div></article>`;
   }).join(''):fq.length?'':`<div class="empty">${esc(L('empty'))}</div>`;
 }
 let last=null,cur=null;
+
+const ICP={lec:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9h6M7 12h4"/>',sheet:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',lab:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>',asg:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',exam:'<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>',vid:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>',old:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>',fold:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',cloud:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 18 18z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',chip:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>'};
+const icK=n=>{n=String(n).toLowerCase();return /video/.test(n)?'vid':/lab/.test(n)?'lab':/exam|midterm|quiz/.test(n)?'exam':/assign|project/.test(n)?'asg':/sheet|tutor|problem/.test(n)?'sheet':/lecture|notes/.test(n)?'lec':'chip'};
+const DK={lec:'lec',tut:'sheet',lab:'lab',asg:'asg',exam:'exam',mal:'book',ref:'book',old:'old',etc:'fold',ms:'fold',ext:'cloud',dl:'clock'};
+const ic=k=>`<span class="sico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICP[k]||ICP.chip}</svg></span>`;
 function body(){
   const c=S.find(x=>x.id===cur);if(!c)return;
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===st.tab));
   if(st.tab==='lms'){
     const lm=LMS[c.id],D=dues().filter(x=>x.c===c.id);
-    const dd=D.length?`<div class="box"><div class="bh"><h3>${esc(L('deadlines'))}</h3></div><div class="dd">${[...D.filter(x=>x.up),...D.filter(x=>!x.up).reverse()].map((x,i)=>A(lmsI('a',x.id),`<b class="ltr" style="text-align:start">${esc(x.n)}</b><small>${esc(tf(x.d))}</small><em>${esc(x.up?rel(x.d):L('closed'))}</em>`,x.up?(i===0?'up':''):'past')).join('')}</div></div>`:'';
-    $('db').innerHTML=`<p class="note">${esc(L('lmsNote'))}</p>`+dd+lm.g.map(([gn,xs])=>`<div class="box"><div class="bh"><h3><span class="ltr">${esc(gn)}</span> <small>${xs.length}</small></h3></div><ul class="it">${xs.map(([n,t,id,due,k])=>t==='x'?`<li><span class="lk"><span class="nm ltr">${esc(n)}</span><span class="tg">${esc(L('restr'))}</span></span></li>`:`<li>${A(lmsI(t,id),`<span class="nm ltr">${esc(n)}${k?` <small>(${k})</small>`:''}</span><span class="tg ${t}">${esc(L('ty_'+t))}</span>`)}</li>`).join('')}</ul></div>`).join('');
+    const dd=D.length?`<details class="box" open><summary class="bh"><h3>${ic('clock')}${esc(L('deadlines'))}</h3></summary><div class="dd">${[...D.filter(x=>x.up),...D.filter(x=>!x.up).reverse()].map((x,i)=>A(lmsI('a',x.id),`<b class="ltr" style="text-align:start">${esc(x.n)}</b><small>${esc(tf(x.d))}</small><em>${esc(x.up?rel(x.d):L('closed'))}</em>`,x.up?(i===0?'up':''):'past')).join('')}</div></details>`:'';
+    $('db').innerHTML=`<p class="note">${esc(L('lmsNote'))}</p>`+dd+lm.g.map(([gn,xs])=>`<details class="box"><summary class="bh"><h3>${ic(icK(gn))}<span class="ltr">${esc(gn)}</span> <small>${xs.length}</small></h3></summary><ul class="it">${xs.map(([n,t,id,due,k])=>t==='x'?`<li><span class="lk"><span class="nm ltr">${esc(n)}</span><span class="tg">${esc(L('restr'))}</span></span></li>`:`<li>${A(lmsI(t,id),`<span class="nm ltr">${esc(n)}${k?` <small>(${k})</small>`:''}</span><span class="tg ${t}">${esc(L('ty_'+t))}</span>`)}</li>`).join('')}</ul></details>`).join('');
   }else{
     const df=new Intl.DateTimeFormat(loc(),{day:'numeric',month:'short'});
-    $('db').innerHTML=`<p class="note">${esc(L('drvNote'))}</p>`+(EXT[c.id]||[]).map(([n,src,u,fs])=>`<div class="box"><div class="bh"><h3><span class="ltr">${esc(n)}</span> <small>${esc(src)} · ${fs.length} ${esc(L('file'))}</small></h3>${A(u,esc(L('openF')))}</div><ul class="it">${fs.map(([fn,d])=>`<li>${A(u,`<span class="nm ltr">${esc(fn)}</span><span class="tg">${esc(df.format(pd(d)))}</span>`)}</li>`).join('')}</ul></div>`).join('')+[...TY,'etc'].filter(k=>FL[c.id]?.[k]).map(k=>{const n=FL[c.id][k],t=cntN(n),f=c.m[k]?.f;
-      return `<div class="box${t?'':' z'}" id="sec-${k}"><div class="bh"><h3>${esc(L(k))} <small>${t?t+' '+esc(L('file')):esc(L('zero'))}</small></h3></div>${t?tree(n,k,0):''}</div>`}).join('')+(msN(c.id)?`<div class="box" id="sec-ms"><div class="bh"><h3>${esc(L('msBox'))} <small>${msN(c.id)} ${esc(L('file'))}</small></h3></div><div class="fx">${msGroups(c.id,false)}</div></div>`:'');
+    $('db').innerHTML=`<p class="note">${esc(L('drvNote'))}</p>`+(EXT[c.id]||[]).map(([n,src,u,fs])=>`<details class="box"><summary class="bh"><h3>${ic('cloud')}<span class="ltr">${esc(n)}</span> <small>${esc(src)} · ${fs.length} ${esc(L('file'))}</small></h3>${A(u,esc(L('openF')))}</summary><ul class="it">${fs.map(([fn,d])=>`<li>${A(u,`<span class="nm ltr">${esc(fn)}</span><span class="tg">${esc(df.format(pd(d)))}</span>`)}</li>`).join('')}</ul></details>`).join('')+[...TY,'etc'].filter(k=>FL[c.id]?.[k]).map(k=>{const n=FL[c.id][k],t=cntN(n),f=c.m[k]?.f;
+      return `<details class="box${t?'':' z'}" id="sec-${k}"><summary class="bh"><h3>${ic(DK[k])}${esc(L(k))} <small>${t?t+' '+esc(L('file')):esc(L('zero'))}</small></h3></summary>${t?tree(n,k,0):''}</details>`}).join('')+(msN(c.id)?`<details class="box" id="sec-ms"><summary class="bh"><h3>${ic('fold')}${esc(L('msBox'))} <small>${msN(c.id)} ${esc(L('file'))}</small></h3></summary><div class="fx">${msGroups(c.id,false)}</div></details>`:'');
   }
 }
 function open(id){
@@ -607,9 +748,10 @@ function open(id){
   $('da').innerHTML=`<bdi>${esc(c.ar)}</bdi> · ${esc(fmt('fileN',tot(c)))} · ${esc(fmt('lmsN',items(id).length))}`;
   $('dlk').innerHTML=(lm?A(lmsC(lm.c),esc(L('onLms'))+' ↗'):'')+A(notion(c.notion),esc(L('notion'))+' ↗');
   body();
+  $('ov').querySelector('.ph').style.setProperty('--k',CK[id]);$('db').style.setProperty('--k',CK[id]);
   $('ov').hidden=false;document.body.style.overflow='hidden';$('x').focus();
-  const pn=document.querySelector('.pane');pn.scrollTop=0;
-  if(st.sec){const e=$('sec-'+st.sec);st.sec=null;if(e)requestAnimationFrame(()=>{pn.scrollTop=e.offsetTop-12})}
+  const pn=$('ov').querySelector('.pane');pn.scrollTop=0;
+  if(st.sec){const e=$('sec-'+st.sec);st.sec=null;if(e)e.open=true;if(e)requestAnimationFrame(()=>{pn.scrollTop=e.offsetTop-12})}
 }
 function close(nohash){
   if($('ov').hidden)return;
@@ -618,7 +760,8 @@ function close(nohash){
   last?.focus?.();
 }
 function go(id,el,tab,sec){last=el;st.tab=tab||'lms';st.sec=sec||null;location.hash===`#${id}`?open(id):location.hash=id}
-function fromHash(){const id=location.hash.slice(1);id&&S.some(c=>c.id===id)?open(id):close(true)}
+function fromHash(){const id=location.hash.slice(1);if(/^finals-/.test(id)){const c=id.slice(7);if(S.some(x=>x.id===c))st.fin=c;close(true);return openFin()}closeFin(true);if(id==='finals')requestAnimationFrame(()=>$('finals').scrollIntoView());id&&S.some(c=>c.id===id)?open(id):close(true)}
+const TTL=document.title;
 
 const CALX=['2026-11-04','2026-11-11','2026-11-18','2026-11-25','2026-12-02','2026-12-09','2026-12-16','2026-12-23','2026-12-30'].map(d=>({c:'prog',n:'Lecture Attendance',u:LB+'mod/attendance/view.php?id=819',d:pd(d+'T08:00'),e:pd(d+'T10:00'),cl:1}));
 const CK={de:'#1240e0',dld:'#0f9d8a',circ:'#d9480f',prog:'#7c3aed',phys:'#c2186b',ss:'#2f9e44'};
@@ -650,22 +793,25 @@ function all(){lang();fixed();cal();render();finRender();msRender();if(cur)open(
 
 document.addEventListener('click',e=>{
   if(e.target===$('ov'))return close();
-  const fg=e.target.closest('[data-fgo]');if(fg){e.preventDefault();if(fg.dataset.fgo){st.fin=fg.dataset.fgo;finRender()}$('finals').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+  const fg=e.target.closest('[data-fgo]');if(fg){e.preventDefault();location.hash='finals-'+(fg.dataset.fgo||st.fin);return}
   const g=e.target.closest('[data-go]');if(g){e.preventDefault();return go(g.dataset.go,g,g.dataset.gt,g.dataset.sec)}
   const p=e.target.closest('.pin[data-id]');if(p)return go(p.dataset.id,p);
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.l){st.lang=b.dataset.l;save();all()}
   else if(b.dataset.id)go(b.dataset.id,b);
   else if(b.dataset.tab){st.tab=b.dataset.tab;body()}
-  else if(b.dataset.fin){st.fin=b.dataset.fin;finRender()}
+  else if(b.dataset.fin){st.fin=b.dataset.fin;history.replaceState(null,'','#finals-'+st.fin);finRender();$('fov').querySelector('.pane').scrollTop=0}
+  else if(b.id==='fans'){st.fa=!st.fa;finRender()}
+  else if(b.id==='fx')location.hash='';
   else if(b.dataset.ms){st.ms=b.dataset.ms;msRender()}
   else if(b.id==='x')close();
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')return close();
+  if(e.key==='Escape'){if(!$('fov').hidden)return location.hash='';return close()}
   const p=e.target.closest?.('.pin[data-id]');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(p.dataset.id,p)}
 });
 $('q').addEventListener('input',e=>{st.q=e.target.value;render();sugg()});
+$('fq').addEventListener('input',e=>{st.fq=e.target.value;finRender()});
 $('q').addEventListener('focus',sugg);
 $('q').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('q'))sugHide()},150));
 $('q').addEventListener('keydown',e=>{
@@ -677,6 +823,12 @@ $('q').addEventListener('keydown',e=>{
 $('sug').addEventListener('mousedown',e=>e.preventDefault());
 $('sug').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.sall){e.preventDefault();$('browse').scrollIntoView({behavior:'smooth'})}sugHide();if(a.target==='_blank')$('q').blur()});
 addEventListener('hashchange',fromHash);
+{const svg=document.querySelector('.chip');if(svg){[...svg.querySelectorAll('path.tr')].forEach((p,i)=>{const L=p.getTotalLength(),q=p.cloneNode();q.setAttribute('class','pulse');q.style.cssText=`stroke-dasharray:18 ${L+40};--L:${L+58};--d:${2.2+i%3*.5}s;--dl:${i*.45}s`;p.after(q)})}}
+{const nav=$('snav'),hero=$('top-hero');new IntersectionObserver(([e])=>nav.classList.toggle('on',!e.isIntersecting),{threshold:0}).observe(hero);
+ const links=[...nav.querySelectorAll('.sl a[href^="#"]:not([data-fgo])')];const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')===e.target.dataset.nav))}),{rootMargin:'-45% 0px -50% 0px'});
+ links.forEach(a=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t){const sc=t.closest('section')||t;sc.dataset.nav=a.getAttribute('href');so.observe(sc)}});}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('section.band:not(.hero)>.wrap').forEach(w=>{w.classList.add('rv');io.observe(w)})}
+
 addEventListener('claude:export',e=>e.detail.setRows('#grid',S.flatMap(c=>[...FLAT.filter(x=>x.c===c.id).map(x=>({Course:c.en,Code:LMS[c.id]?.code||'',Source:'Drive',Section:T.en[x.k],Item:(x.p?x.p+' / ':'')+x.nm,Files:'',Due:'',Link:fileU(x.id,x.kd)})),...(EXT[c.id]||[]).flatMap(([n,src,u,fs])=>fs.map(([fn])=>({Course:c.en,Code:LMS[c.id]?.code||'',Source:src,Section:n,Item:fn,Files:'',Due:'',Link:u}))),...FFLAT.filter(x=>x.c===c.id).map(x=>({Course:c.en,Code:LMS[c.id]?.code||'',Source:'Final exams',Section:x.g==='extras'?'Collections & extra answers':x.g,Item:x.l,Files:'',Due:'',Link:[x.id?file(x.id):'',...x.as.map(a=>a[0]+': '+file(a[1]))].filter(Boolean).join(' | ')})),...(LMS[c.id]?.g||[]).flatMap(([gn,xs])=>xs.map(([n,t,id,due,k])=>({Course:c.en,Code:LMS[c.id].code,Source:'LMS',Section:gn,Item:n,Files:k||'',Due:due||'',Link:t==='x'?lmsC(LMS[c.id].c):lmsI(t,id)})))])));
 
 all();fromHash();
