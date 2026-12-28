@@ -225,8 +225,8 @@ body .ql a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(18,64,22
   <div class="stats">
     <div><b id="s1">–</b><span data-t="subs">courses</span></div>
     <div class="hot"><b id="s4">–</b><span data-t="dueWeek">due this week</span></div>
-    <div><b id="s3">–</b><span data-t="lmsItems">items on the LMS</span></div>
-    <div><b id="s2">–</b><span data-t="files">files on Drive</span></div>
+    <div><b id="s3">–</b><span data-t="qlFin">Final exams</span></div>
+    <div><b id="s2">–</b><span data-t="files">files</span></div>
   </div>
 </div></section>
 
@@ -532,10 +532,7 @@ body .fg{border:0;break-inside:avoid;margin-bottom:18px;border-radius:20px;paddi
       <p id="da"></p>
       <div class="acts" id="dlk"></div></div>
       <button type="button" class="art" id="dart"></button></div>
-      <div class="tabs" role="tablist">
-        <button role="tab" id="t-lms" data-tab="lms" aria-selected="true">LMS</button>
-        <button role="tab" id="t-drv" data-tab="drv" aria-selected="false" data-t="tDrv">Files</button>
-      </div>
+      <nav id="dnav"></nav>
     </div>
     <div class="pb" id="db"></div>
   </div>
@@ -639,6 +636,70 @@ table.fxt{width:calc(100% - 32px);border-collapse:collapse;font-size:15px}
 @media(max-width:820px){.phg{grid-template-columns:minmax(0,1fr)}.art{max-width:310px;margin-inline:auto}.acts a{padding:0 13px;font-size:14px}.acts{gap:6px}.papers{justify-self:center;max-width:310px}.paper .big{font-size:40px}.ph p{font-size:15px}}
 @media(max-width:640px){.pane .it.ig,.eg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pb{padding-inline:12px}.pane details.box>:not(summary){margin:2px 12px 14px}.pane details.box>summary{padding:12px}.ec .eb{padding:10px}.ck{padding:0 9px;font-size:13px}.ph .fch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ph .fch button{flex:none}.fa a{padding-inline:10px}}
 </style>
+<style>
+#ov .pane{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);align-items:start;scroll-behavior:auto}
+#ov .ph{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;scrollbar-width:none;padding:22px 24px;display:flex;flex-direction:column;gap:14px;z-index:5}
+#ov .ph>*{margin:0;flex:none}
+#ov .row1{flex-wrap:wrap}#ov .row1 .meta{font-size:13.5px}
+#ov .phg{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:0}
+#ov .pht{gap:8px}#ov .ph h2{font-size:31px;line-height:1.1}
+#ov .ph p{font-size:15px}
+#ov .art{order:-1}#ov .art svg{max-height:168px}#ov .art .c{margin-top:2px;font-size:13px}
+#ov .acts{gap:6px}#ov .acts a{min-height:38px;padding:0 13px;font-size:14px}
+#dnav{display:grid;gap:3px;margin-top:4px!important}
+#dnav button{display:flex;align-items:center;gap:12px;min-height:46px;padding:4px 14px 4px 10px;border:0;border-radius:13px;background:none;color:#fff;font:600 16px var(--hd);text-align:start}
+#dnav button:hover{background:rgba(255,255,255,.14)}
+#dnav button.on{background:#fff;color:var(--deep)}
+#dnav svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#dnav small{margin-inline-start:auto;font:600 14px Inter,sans-serif}
+#ov .pb{max-width:1180px;margin:0;padding:34px clamp(18px,3.4vw,52px) 70px;gap:46px}
+.tk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 22px;align-items:center;padding:20px 24px;border-radius:22px;background:#ff7a3d;color:#1a0800}
+.tk .big{grid-row:1/3;font:700 34px/1 var(--hd);text-align:center}.tk .big small{display:block;font:600 15px/1.3 var(--hd)}
+.tk b{font:600 21px/1.2 var(--hd)}.tk span.s{font-size:15px}
+.tk .ab{grid-row:1/3;grid-column:3}
+.ab{display:flex;gap:8px;flex-wrap:wrap}
+.ab a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid currentColor}
+.tk .ab a:first-child{background:#1a0800;color:#fff;border-color:#1a0800}.tk .ab a:hover{background:#fff;color:#1a0800;border-color:#fff}
+.sx{scroll-margin-top:28px;display:grid;gap:18px}
+.sx>h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;display:flex;align-items:baseline;gap:12px}:lang(ar) .sx>h3{letter-spacing:0}
+.sx>h3 small{font:600 17px Inter,sans-serif;letter-spacing:0;color:light-dark(var(--k),color-mix(in srgb,var(--k) 45%,#fff))}
+.sx h4{margin:10px 0 -6px;font:600 18px var(--hd)}
+.dg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:20px 18px}
+.dc{position:relative;display:flex;flex-direction:column;gap:9px;isolation:isolate}
+.dc>a,.dc>span.dm{display:flex;flex-direction:column;gap:9px;text-decoration:none}
+.dc .th{border:0;border-radius:14px;aspect-ratio:4/3;box-shadow:0 0 0 1.5px var(--ln)}
+.dc>a:hover .th,.dc>a:focus-visible .th{box-shadow:0 0 0 4px var(--k)}
+.dc .dn{font-weight:600;font-size:15px;line-height:1.35;overflow-wrap:anywhere;text-align:start}
+.dc .dn small{display:block;font-weight:500;color:var(--mu);font-size:13px}
+:lang(ar) .dc .dn,:lang(ar) #dn{text-align:right!important}
+.dc .ab{margin-top:auto;gap:6px}.dc .ab a{flex:1;min-height:36px;padding:0 10px;font-size:13.5px;color:var(--ink);border-color:var(--ln);background:var(--bg)}
+.dc .ab a.an{background:color-mix(in srgb,var(--k) 80%,#000);border-color:transparent;color:#fff}.dc .ab a:hover{border-color:var(--k);box-shadow:0 0 0 2px var(--k)}
+.s-lec .dg{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}.s-lec .th{aspect-ratio:16/10}
+.s-tut .th{aspect-ratio:5/6;border-radius:4px}
+.s-tut .dc>a::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;aspect-ratio:5/6;border-radius:4px;background:color-mix(in srgb,var(--k) 78%,var(--bg));transform:rotate(2.6deg)}
+.s-ref .th{aspect-ratio:3/4;border-radius:3px 12px 12px 3px;border-inline-start:12px solid color-mix(in srgb,var(--k) 80%,#000)}
+.al{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.al li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:12px 16px;border-radius:16px;background:var(--bg)}
+.al .ad{grid-row:1/3;text-align:center;font:700 24px/1 var(--hd);color:light-dark(var(--k),color-mix(in srgb,var(--k) 45%,#fff))}.al .ad small{display:block;font:600 13px/1.3 var(--hd)}
+.al b{font-weight:600;overflow-wrap:anywhere;text-align:start}.al span.s{color:var(--mu);font-size:14px;grid-column:2}
+.al .ab{grid-row:1/3;grid-column:3}.al .ab a{min-height:38px;padding:0 14px;font-size:14px;border-color:var(--ln)}.al .ab a:hover{border-color:var(--k);box-shadow:0 0 0 2px var(--k)}
+.al .up{box-shadow:0 0 0 2.5px #ff7a3d}
+.s-old>.fx>details,.s-ms>.fx>details,.s-old .fx>details,.s-ms .fx>details{background:var(--bg);border:0;border-radius:16px}
+.s-old .fx .fx details,.s-ms .fx .fx details{background:color-mix(in srgb,var(--k) 7%,var(--bg))}
+.s-old .fx summary,.s-ms .fx summary{min-height:54px;padding:10px 18px;border-radius:16px}
+.cells{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){
+#ov .pane{display:block}
+#ov .ph{height:auto;overflow:visible;top:var(--nt,0px);padding:16px 16px 0;gap:12px}
+#ov .phg{display:grid;grid-template-columns:minmax(0,1fr) 36%;align-items:center;gap:8px 12px}#ov .pht{display:contents}#ov .acts{grid-column:1/-1;order:3}
+#ov .art{order:0;margin:0;grid-column:2;grid-row:1/3}#ov .pht h2,#ov .pht p{grid-column:1}#ov .ph h2{font-size:clamp(23px,6.4vw,34px)}#ov .art .c{display:none}
+#dnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px!important;width:calc(100% + 32px);padding:8px 16px 10px;background:var(--deep)}
+#dnav button{flex:none;min-height:44px;padding:4px 13px;gap:8px;font-size:15px;background:rgba(255,255,255,.14)}#dnav svg{width:19px;height:19px}
+#ov .pb{padding:20px 16px 50px;gap:36px}.sx{scroll-margin-top:84px}
+.tk{grid-template-columns:auto minmax(0,1fr);padding:16px 18px;gap:3px 16px}.tk .ab{grid-row:auto;grid-column:1/-1;margin-top:10px}.tk .ab a{flex:1 0 auto;padding:0 14px;white-space:nowrap}
+.dg,.s-lec .dg{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+.al li{grid-template-columns:48px minmax(0,1fr);padding:12px}.al .ab{grid-row:auto;grid-column:2;margin-top:8px}}
+</style>
 <div class="ov" id="fov" hidden>
   <div class="pane" role="dialog" aria-modal="true" aria-labelledby="fpn">
     <div class="ph">
@@ -680,7 +741,7 @@ const MSF={"de":[["Electrical Sophomore 28 · [PHM213s] Differential Equations",
 const LMS={
  de:{c:80,code:'BSC211',g:[
   ['Lectures',[['Lectures 1-5','r',781],['Lectures 7-9','r',1051],['Lecture 10','r',1095],['Lecture 11','r',1096],['Lectures (12-13)','r',1160],['Lecture 14','r',1161]]],
-  ['Assignments & exams',[['Assignment 1','a',817,'2026-10-31T23:59'],['Quiz 1','a',987],['Formative Midterm Exam','a',989,'2026-11-14T23:59'],['Quiz 2','a',1148],['Assignment 2','a',1121,'2026-12-27T23:59']]]]},
+  ['Assignments & exams',[['Assignment 1','a',817,'2026-10-31T23:59'],['Quiz 1','a',987],['Formative Midterm Exam','a',989,'2026-11-14T23:59'],['Quiz 2','a',1148],['Assignment 2','a',1121,'2026-12-29T23:00']]]]},
  phys:{c:78,code:'BSC221',g:[
   ['Lecture Notes',[['Introduction - Review - Special Relativity','r',747],['Energy Quantization - Particle-properties of waves','r',918],['Wave basics - Dispersion - Braggs law','r',961],['De-Broglie matter waves - Uncertainty Principle','r',1022],['Quantum Mechanics Intro - Wavefunction - Operators','r',1021],['Schrodinger Equation - Particle in a box - density of states','r',1031],['Potential Step - Finite Potential Well - Tunneling','r',1113]]],
   ['Problem Sets',[['Problem Set 01','r',748],['Problem Set 02','r',919],['Problem Set 03','r',962],['Problem Set 04','r',1029]]],
@@ -728,7 +789,7 @@ const EXT={};
 const TY=['lec','tut','lab','asg','exam','mal','ref','old'];
 const T={
  ar:{dept:'قسم الإلكترونيات والذكاء الاصطناعي',h1:'كل اللي محتاجه للترم، في صفحة واحدة',lead:'مواعيد التسليم، ومحاضرات وشيتات الـ LMS، وفولدرات الدرايف لكل مادة. دوس على أي رجل في الشريحة أو اختار المادة من تحت.',sl:'ابحث عن مادة أو ملف',sp:'ابحث عن مادة أو ملف… مثلًا Sheet 5 أو ELE231',
-  subs:'مواد',dueWeek:'تسليمات في الأسبوع ده',lmsItems:'حاجة على الـ LMS',files:'ملف على الدرايف',
+  subs:'مواد',dueWeek:'تسليمات في الأسبوع ده',lmsItems:'حاجة على الـ LMS',files:'ملف',asgD:'الأسايمنتات ومواعيدها',qn:'الأسئلة',qnL:'الأسئلة (LMS)',answ:'الإجابة',sbm:'سلّم على الـ LMS',frm:'سلّم على الفورم',
   dTitle:'المواعيد الجاية',dLead:'التسليمات اللي جاية على الـ LMS، الأقرب الأول.',noDue:'مفيش تسليمات جاية دلوقتي',today:'النهارده',tmrw:'بكرة',in2:'بعد يومين',inN:'بعد {n} أيام',inM:'بعد {n} يوم',subN:'{n} تسليمات',
   lms:'منصة LMS',lib:'مكتبة EAIE',ann:'الإعلانات',rec:'الملخص الأسبوعي',drv:'الدرايف كله',
   cTitle:'المواد',res:'{n} مواد',resq:'{n} نتيجة',empty:'مفيش مادة بالاسم ده',more:'افتح المادة ←',nxt:'التسليم الجاي: ',
@@ -741,7 +802,7 @@ const T={
   nTitle:'آخر الإضافات على الدرايف',calTitle:'تقويم الـ LMS',calLead:'كل التسليمات والمحاضرات اللي على تقويم الـ LMS. دوس على أي يوم تشوف فيه إيه.',calToday:'النهارده',calNone:'مفيش حاجة في اليوم ده',calClass:'محاضرة',calDue:'تسليم',snap:'بيانات الدرايف والـ LMS متاخدة يوم 23 ديسمبر 2026. الفولدرات واللينكات نفسها بتتحدث لوحدها، بس مواعيد التسليم ممكن تتغير، فاتأكد منها على الـ LMS.',
   mTitle:'درايفات Mainstream',mLead:'كل اللي على درايفات دفعات Mainstream اللي فاتت، متقسم على المواد. كل ملف بيفتح لوحده.',msOther:'مواد تانية',msSum:'{n} ملف من {g} فولدر',msBox:'من درايفات Mainstream',foot:'لو في فولدر ناقص أو لينك مش بيفتح معاك، كلّم مسؤول الماتريالز.'},
  en:{dept:'Electronics & AI Engineering',h1:'Everything for the term, on one page',lead:'Deadlines, LMS lectures and sheets, and Drive folders for every course. Tap a pin on the chip or pick a course below.',sl:'Search for a course or file',sp:'Search a course or file… e.g. Sheet 5 or ELE231',
-  subs:'courses',dueWeek:'due this week',lmsItems:'items on the LMS',files:'files on Drive',
+  subs:'courses',dueWeek:'due this week',lmsItems:'items on the LMS',files:'files',asgD:'Assignments & deadlines',qn:'Questions',qnL:'Questions (LMS)',answ:'Answer',sbm:'Submit on the LMS',frm:'Submit on the form',
   dTitle:'Coming up',dLead:'Upcoming LMS submissions, soonest first.',noDue:'Nothing due right now',today:'Today',tmrw:'Tomorrow',in2:'In 2 days',inN:'In {n} days',inM:'In {n} days',subN:'{n} submissions',
   lms:'LMS',lib:'EAIE Library',ann:'Announcements',rec:'Weekly recaps',drv:'Whole Drive',
   cTitle:'Courses',res:'{n} courses',resq:'{n} results',empty:'No course matches that',more:'Open course →',nxt:'Next due: ',
@@ -768,13 +829,41 @@ const lmsC=c=>LB+'course/view.php?id='+c;
 // Drive copy of each LMS file, so files open when the LMS is down. Items of type 'd' carry a Drive id directly.
 const LTH={"1149":"1Ezqf_Yg6EV0DLMsj8PpYLBEhGMOswXSg","1170":"1n8mnEOHeYXaSne04ZTbT5CN_2VwL_e1k","1075":"12iS58zr6hIUtz4pMn4CJqmiNY3LSd9Rw","1131":"1VwMOSkfifwDsdnvkkL2ilpkbHoBT3ohI","1127":"1wizRzxuqxFcnPFFeTFUsIUT1BN0sPDSe","1129":"1l6FJvE3eeZi0MI4dGQQgjPdeRLaH5M3E","1130":"18rmrvl6gUTzS9gxSnicRYIFBUc7hDxNB","1051":"1psJFKEt8aGWaibmJhcTbQtGfos74DMeD","1095":"1abhnnx-QgFoHMMvEfmf25IFK6hLc1MSI","1096":"1Fw6oYGFKgInzkFLbG2BJvwNIGaNJrbXO","1160":"19dp9T4MUrKOYOHjBLyrVi7mTthDKOU9O","1161":"1m33lkiy0NrYuBj9rghHgLRwP6fe5DtNC","1031":"1ZzvaDrGzmI4xOQNzWiMRhtPtibVMIw-f","1113":"1o_R1hb8mWX4hWRNU0EjkLfXrmXgX_sYA","972":"1cxxJ2SUTWycA4IUVhnA51WBgOwHFVCS3","885":"1ESLh0c5xAnbeJxqJ4bW5cCjwgrXBDpi5","915":"1uGyUOcaPQ3tLJ4Gf_9eJeJZs78QSMN9S","1150":"1aE-tJ5V11pjP4BmmgCCP2DmxwUHF9bjo","1100":"1o-caQdFfipncrGOHxgBaCKlVQVT40NR5","1099":"1sk1Uac3DVN-6sPIomgZDTe4G3HMjTkH3","1101":"11efPE1d3U_yAGPq5v2WjASJwcmGkGbG9","661":"1HJqQJFnMtuUQeCaIoYYABd5Bh8IKUWe2","662":"1k95fkxatqtnidYrR4yspyRwaVOb1Kaor","663":"12Iw1q1tnq5Z842LO48L-IzUTSSE7zNpA","664":"19P06GsWo67eJYmKV62NOPs00S8tYNm9r","748":"135EgpYMifVyWouHECcLrFwUc2OIgOtKQ","765":"15UMQvjY9hqalrQtMQ9CDMF2cqBFhdMvy","766":"1Jrt7xmnq68D-IwDO8K9p-VgE-NOR_xag","781":"1ueUBI7ml9EEBcOT6ifqk1SW3wt-2207T","798":"1OEeQKV_pjol6F_dEHrAh0wJBZQW9ydmU","799":"1sP9egVrv_8rYuGRVjxkh2n9zkdwN5NuW","800":"11sxTzEFgU8uG9LoYIFUHIkXPAzm7Aexd","812":"1ve8FAHs5-Apnbau6FvdzBfjCrTHgBMBp","815":"1S8QBbXq9KxjOgl7BWDINe1dy4aXSvX96","863":"17wWdmc2m1H2d1CFYdBr-TGZgv8_lvlnE","907":"1ygw3JbXs3-CiCWKpGb9SHAB1NF_nTFSM","919":"15yb65rN8G4HLUeNevMz2ro3l-WbSlG7v","938":"1rKnwGWR_G85k2AhnSc5yPaFczfxe3o-z","961":"1ktuQKdSUTMSWuCL2hU_uEUgZThrEp_wS","962":"1NSCHHrjDK8LBlx7ogXopvIJFj-Qs0lQz","994":"1vgTgt0ZXKb8Tuwxru9iS8CdzzPKrDacy","1016":"1O1z0Rcx2sPn7wbBn6pkE5t3nvT_DzWyU","1017":"1E0dPX9ESLnRKBLG3OGIYj1XBjeUdZouF","1029":"1jV3_Ay72EKbuKh5ASD8T4Mq3ay-JXSB-","1038":"19fq9uZRZGDq2MSdbFp_qniwLoY7gj60B","1052":"1q4ahmgQW8H6f-cyjv9ejL5tebxveHgh5","1053":"1GOUlr4stTCtIzzvZDLDKaw6OZPzXj5LF","1054":"1nxFj0nd3y7BRAZ06MsdFAiz_LafFsZjs","1055":"1MYLhlBA4fw4alyiOm90_ZhLOqdFX_1Mg","1056":"1MwaO3VMIRX8QSgbs3pih039IbJEe3x0q","1073":"1UfV2Yilx-w3jaQPnvMfLtjlioKefMW5Z","1074":"1fSeblXithrh_qiRInKYSpm3qZ-BDXF8K","1076":"1sxoxa3uLnH-BIhOes1AxrHDseamDHLe_","1077":"1h9hIovr93GgTD-iLHzvBkEpgogf3pb_K","1078":"1lY48NCy_itKwImuTUjqrT4s3oezuligu","1079":"15f2bmM4ukgdv83pwCnpTI-0vZi1OF5Xb","1080":"13n7GYKMmlAsn7hLy1-r7S-Awvm19ZhKx","1081":"1rJa7facMMwAaf2eTZv7VopLow9Qv0OUU","1082":"18u9ItB0rZZ_MLssSNP612yh3om21FwDO","1083":"1DlK1dJawAqnzIuX15ayY_lnd8v-UVFZA","1084":"14jfT-7B5DESqoSQVB8gAJYPhZMSKf35o","1085":"1yvrPz9cHrIEkt2NR-gEK6_2du7fbkdX-","1102":"1Y9lXg386bkHff9F5lmAMs_MjNrsUnLHQ","1103":"1U9gFlxNV5nubYfgqiyNxTak1ZS6CAwdp","1104":"1KdyCkEKCQf_osMpWbKN_MSlaSrKake9O","1105":"1N0JMQXn27_CDn80sbiqU0ddBG9Js-WTW","1106":"1o9WzDlVxViUOLp7GDZJX5TNJwN-9QlE2","1107":"1VsDhrMYY8ShGHr4J65qmdZ75y3b_tsa3","1108":"18Si_TPdadpHh2Prir2yBJ-dzvTTJiQaD","1109":"1TbJtEYQ2aO94xErdLZqWWUo9HLaYsK0p","1110":"1gOnXQ258cI2XbEwGY7Ty609iD5X0iyUT","1111":"1UbbnpRNVmbFrK9hyHg2PE0bdUIlioGgt","1112":"1x-BIs9zVj4x8hveDdmDFKoZLy09ZF1Xt","1117":"1EcQFRzI9xDbMh33Yqn1Mlm_GNJ8LNPeU","1126":"1IguteO1PnL_IKcPfWLCNScW3z9gI1Rbt","1128":"1M-YSoddG5y91F3aisaRE9IFO7gzCHcjA","747":"1XkIc-b04yY319oRkq5-8TS6nhFvrSlLZ","918":"1v2b7k4M3-s9l6dHd8GYsWgNqEn4by-nA","1021":"1FMhjCqT5vMlG5KYCeldB8xOC-YHmAhp3","1022":"1ym_AEmRqRAuUR36Aeszzf-VpfQhibCgy","810":"1edWdYo7-7texKFv6a1MjrsC8WhmPtJKC","811":"183Ro0Lut9eTNtFQulRBJxcFiq-jZDpe9","860":"1uKvslbW0XdtCpfWS9zU01O1UJqQHN_Aq","861":"1gG-kpcQ-yxh5oJm5l5x8iDEurAlUNJIs","862":"1RF0H96ZbbLEs-bDCZxCO_8WLmLZBHXIj"};
 // Assignment question papers with a Drive copy: the card opens the paper, deadlines still open the LMS submission page.
-const ASG={1121:'1NGGVG9d8XJoXiW7PC_N_saZb28g2gKv-'};
-const subU=id=>LB+'mod/assign/view.php?id='+id;
+// Submissions that moved to a Google Form.
+const SUBF={1121:'https://forms.gle/risTPG1fzNsCWea88'};
+const ASG={817:'1lOLNepuyQUP3a4dBTFKhw2daeHTiZAS_',920:'1cvXbbFG5FDO2nWz70TRwJfquGmJ5etJv',1121:'1NGGVG9d8XJoXiW7PC_N_saZb28g2gKv-'};
+const subU=id=>SUBF[id]||LB+'mod/assign/view.php?id='+id;
 const drvOf=(t,id)=>t==='d'?id:t==='r'?LTH[id]||null:t==='a'?ASG[id]||null:null;
 const lmsI=(t,id)=>drvOf(t,id)?file(drvOf(t,id)):LB+'mod/'+MOD[t]+'/view.php?id='+id;
 const A=(u,inner,cls)=>`<a href="${esc(u)}" target="_blank" rel="noopener"${cls?` class="${cls}"`:''}>${inner}</a>`;
 const fileU=(id,k)=>k==='n'?id:k==='l'?fold(id):file(id);
 const cntN=n=>n[0].length+n[1].reduce((s,x)=>s+cntN(x[1]),0);
+// One file, one place: files already on the LMS list and byte-identical copies are dropped from the Drive tree.
+const PRE=new Set('18nICogVG 1gC9wbd74 1XdMOqh9r 16KpphHGr 1bm7mNX8F 1EmZqY53l 11bdNGtSP 1-CHt0Lqe 10LequcfV 1C6tZrAqf 1coLQCulP 1wn8ho956 1kojg4xH3 1MVRmM8Ic 1AmVFgw4R 136g9n50E 1ZfxDvpjF 1265DW2xF 15L09uvTo 1Bj7g0WSM 18VoM1Qj7 1tzb-r9Sw 1eLa3f8kU 1DxfZ6amG'.split(' '));
+const DROP={de:/Malazem\/(Differential Equations|Final Revision 2025|Numerical Analysis)$/,circ:/^old\/Fall 2020\/Lectures$/};
+const USED={};
+for(const c of S){const u=USED[c.id]=new Map();for(const [,xs] of LMS[c.id].g)for(const [,t,id] of xs){const d=drvOf(t,id);if(d)u.set(d,'')}
+  const pr=(n,p)=>[n[0].filter(([nm,id])=>{if(u.has(id)){u.set(id,nm);return false}return !nm.startsWith('~$')&&!PRE.has(id.slice(0,9))}),n[1].filter(([sn])=>!DROP[c.id]?.test(p+'/'+sn)).map(([sn,x])=>[sn,pr(x,p+'/'+sn)]).filter(([,x])=>cntN(x))];
+  for(const k in FL[c.id]){FL[c.id][k]=pr(FL[c.id][k],k);if(c.m[k])c.m[k].n=cntN(FL[c.id][k])}}
+const pty=n=>n.replace(/\.(pdf|pptx?|docx?)$/i,'').replace(/^(Emailing|Copy of)\s+/i,'').replace(/^\d+\.\s*(?=[a-z'])/i,'').replace(/_+/g,' ').replace(/\s+/g,' ').trim();
+const secOf=g=>/assign|quiz|project|exam/i.test(g)?'asg':/lab sheets|revision|^sheet|tutorial|problem/i.test(g)?'tut':/lab|other/i.test(g)?'lab':'lec';
+const isAns=(g,n)=>/\bMA$|answer/i.test(g)||/answer/i.test(n);
+const pk=n=>pty(n).toLowerCase().replace(/[^a-z0-9&]+/g,' ').replace(/ (with|model) answers?/,'').replace(/\b0+(?=\d)/g,'').trim();
+function secs(id){
+  const out={},pairs=new Map(),sec=k=>out[k]??={b:[]},blk=(k,t)=>{const s=sec(k);let x=s.b.find(y=>y.t===t);if(!x)s.b.push(x={t,x:[]});return x.x};
+  for(const [g,xs] of LMS[id].g){const k=secOf(g),ttl=out[k]?.b.length&&out[k].g!==g?g:null;sec(k).g??=g;
+    for(const [n,t,i] of xs){if(t==='a')continue;const d=drvOf(t,i),o={n,d,t,u:t==='x'?'':lmsI(t,i),s:id==='circ'&&k==='tut'?pty(USED[id].get(d)||'').replace(/ \(1\)$/,''):''};
+      if(k==='tut'){const key=pk(n),p=pairs.get(key);if(isAns(g,n)&&p){p.a=o;continue}if(!isAns(g,n))pairs.set(key,o)}
+      blk(k,ttl).push(o)}}
+  for(const k in FL[id]){if(k==='old')continue;const w=(n,t)=>{for(const [nm,i,kd] of n[0]){const o={n:pty(nm),d:'lkn'.includes(kd)?null:i,kd,u:fileU(i,kd)};
+      if(k==='tut'&&isAns(t||'',nm)){const p=pairs.get(pk(nm));if(p&&!p.a){p.a=o;continue}}blk(k,t).push(o)}
+      for(const [sn,x] of n[1])w(x,/^lms slides$/i.test(sn)?t:t?t+' / '+sn:sn)};if(cntN(FL[id][k]))w(FL[id][k],null)}
+  const m=out.lec?.b.find(x=>x.t===null),no=x=>+(x.n.match(/\d+/)||[NaN])[0];if(m&&m.x.every(x=>no(x)>=0))m.x.sort((a,b)=>no(a)-no(b));
+  for(const k in out)out[k].b=out[k].b.filter(b=>b.x.length).sort((a,b)=>(a.t!==null)-(b.t!==null));
+  return out
+}
+const secN=s=>s.b.reduce((n,b)=>n+b.x.reduce((m,x)=>m+1+(x.a?1:0),0),0);
+const NF={};const nF=id=>NF[id]??=Object.values(secs(id)).reduce((n,s)=>n+secN(s),0)+(FL[id].old?cntN(FL[id].old):0)+items(id).filter(x=>x[1]==='a'&&ASG[x[2]]).length;
 const FLAT=[];{const walk=(c,k,n,p)=>{for(const [nm,id,kd] of n[0])FLAT.push({c,k,nm,id,kd,p});for(const [sn,sub] of n[1])walk(c,k,sub,p?p+' / '+sn:sn)};for(const c in FL)for(const k in FL[c])walk(c,k,FL[c][k],'')}
 const LFLAT=Object.entries(LMS).flatMap(([c,o])=>o.g.flatMap(([g,xs])=>xs.filter(x=>x[1]!=='x').map(([nm,t,id])=>({c,nm,t,g,id,u:lmsI(t,id)}))));
 const finRows=id=>(FIN[id]||[]).filter(([g])=>g!=='extras'&&g!=='revisions').flatMap(([,r])=>r);
@@ -843,8 +932,8 @@ function lang(){
 function fixed(){
   const D=dues(),wk=Date.now()+7*864e5;
   $('s1').textContent=S.length;
-  $('s2').textContent=S.reduce((n,c)=>n+tot(c),0);
-  $('s3').textContent=S.reduce((n,c)=>n+items(c.id).length,0);
+  $('s2').textContent=S.reduce((n,c)=>n+nF(c.id),0);
+  $('s3').textContent=S.reduce((n,c)=>n+finRows(c.id).length,0);
   $('s4').textContent=D.filter(x=>x.up&&x.d<=wk).length;
   const g=[];for(const x of D.filter(x=>x.up)){const p=g.find(y=>y.c===x.c&&+y.d===+x.d);p?p.xs.push(x):g.push({c:x.c,d:x.d,xs:[x]})}
   $('dl').innerHTML=g.length?g.map(y=>{const urg=day0(y.d)-day0(new Date())<=2*864e5,f=y.xs[0],nm=y.xs.length>1?`${f.n} … ${y.xs.at(-1).n}`:f.n;
@@ -896,7 +985,7 @@ function render(){
   $('grid').innerHTML=r.length?r.map(c=>{
     const lm=LMS[c.id],it=items(c.id),nx=D.find(x=>x.c===c.id&&x.up);
     const cell=(n,t,at)=>`<a href="#${esc(c.id)}" ${at}><b>${n}</b><span>${esc(t)}</span></a>`,gd=x=>`data-go="${esc(c.id)}" ${x}`,fr=finRows(c.id).length;
-    return `<article class="card" style="--k:${CK[c.id]};--a:${CA[c.id]}"><button class="open" data-id="${esc(c.id)}"><span class="art" aria-hidden="true"><svg viewBox="0 0 460 262">${ART[c.id](0)[0]}</svg></span><span class="code ltr">${esc(lm?.code||'')}</span><strong class="ltr" style="text-align:start">${esc(c.en)}</strong><span class="alt">${esc(c.ar)}</span>${nx?`<span class="nxt">${esc(L('nxt'))}<span class="ltr">${esc(nx.n)}</span>, ${esc(rel(nx.d))}</span>`:''}</button><div class="cells">${cell(it.length,'LMS',gd(''))}${cell(tot(c),L('tDrv'),gd('data-gt="drv"'))}${fr?cell(fr,L('finTag2'),`data-fgo="${esc(c.id)}"`):''}${msN(c.id)?cell(msN(c.id),'Mainstream',gd('data-gt="drv" data-sec="ms"')):''}</div></article>`;
+    return `<article class="card" style="--k:${CK[c.id]};--a:${CA[c.id]}"><button class="open" data-id="${esc(c.id)}"><span class="art" aria-hidden="true"><svg viewBox="0 0 460 262">${ART[c.id](0)[0]}</svg></span><span class="code ltr">${esc(lm?.code||'')}</span><strong class="ltr" style="text-align:start">${esc(c.en)}</strong><span class="alt">${esc(c.ar)}</span>${nx?`<span class="nxt">${esc(L('nxt'))}<span class="ltr">${esc(nx.n)}</span>, ${esc(rel(nx.d))}</span>`:''}</button><div class="cells">${cell(nF(c.id),L('tDrv'),gd(''))}${fr?cell(fr,L('finTag2'),`data-fgo="${esc(c.id)}"`):''}${msN(c.id)?cell(msN(c.id),'Mainstream',gd('data-gt="drv" data-sec="ms"')):''}</div></article>`;
   }).join(''):fq.length?'':`<div class="empty">${esc(L('empty'))}</div>`;
 }
 let last=null,cur=null;
@@ -905,34 +994,47 @@ const ICP={file:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',img:'<rect x
 const icK=n=>{n=String(n).toLowerCase();return /video/.test(n)?'vid':/lab/.test(n)?'lab':/exam|midterm|quiz/.test(n)?'exam':/assign|project/.test(n)?'asg':/sheet|tutor|problem/.test(n)?'sheet':/lecture|notes/.test(n)?'lec':'chip'};
 const DK={lec:'lec',tut:'sheet',lab:'lab',asg:'asg',exam:'exam',mal:'book',ref:'book',old:'old',etc:'fold',ms:'fold',ext:'cloud',dl:'clock'};
 const ic=k=>`<span class="sico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICP[k]||ICP.chip}</svg></span>`;
+function fcard(x){
+  const p=x.a&&!x.d&&x.a.d?x.a:x,kd=p.d?'p':p.kd||null,im=th(p.d,kd,p.t==='f'?'fold':p.t==='u'?'link':p.t==='x'?'lock':p.kd?null:'sheet',p.d?'PDF':L(p.kd?'kt_'+p.kd:'ty_'+p.t)),nm=`<span class="dn ltr">${esc(x.n)}${x.s?`<small>${esc(x.s)}</small>`:''}${p.t==='x'?`<small>${esc(L('restr'))}</small>`:!p.d&&p.t?`<small>${esc(L('needL'))}</small>`:''}</span>`;
+  return `<li class="dc">${p.u?A(p.u,im+nm):`<span class="dm">${im}${nm}</span>`}${x.a?`<span class="ab">${A(x.u,esc(L(x.d?'qn':'qnL')))}${A(x.a.u,esc(L('answ')),'an')}</span>`:''}</li>`}
+const subB=x=>(ASG[x.id]?A(file(ASG[x.id]),esc(L('qn'))):'')+A(subU(x.id),esc(L(SUBF[x.id]?'frm':x.d&&x.up?'sbm':'onLms')));
 function body(){
   const c=S.find(x=>x.id===cur);if(!c)return;
-  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===st.tab));
-  if(st.tab==='lms'){
-    const lm=LMS[c.id],D=dues().filter(x=>x.c===c.id);
-    const dd=D.length?`<details class="box"${D.some(x=>x.up)?' open':''}><summary class="bh"><h3>${ic('clock')}${esc(L('deadlines'))}</h3></summary><div class="dd">${[...D.filter(x=>x.up),...D.filter(x=>!x.up).reverse()].map((x,i)=>A(subU(x.id),`<b class="ltr" style="text-align:start">${esc(x.n)}</b><small>${esc(tf(x.d))}</small><em>${esc(x.up?rel(x.d):L('closed'))}</em>`,x.up?(i===0?'up':''):'past')).join('')}</div></details>`:'';
-    $('db').innerHTML=`<p class="note">${esc(L('lmsNote'))}</p>`+dd+lm.g.map(([gn,xs],gi)=>`<details class="box"${gi?'':' open'}><summary class="bh"><h3>${ic(icK(gn))}<span class="ltr">${esc(gn)}</span> <small>${xs.length}</small></h3></summary><ul class="it ig">${xs.map(([n,t,id,due,k])=>t==='x'?`<li><span class="lk">${thL('x',n)}<span class="cap"><span class="nm ltr">${esc(n)}</span><span class="tg">${esc(L('restr'))}</span></span></span></li>`:`<li>${A(lmsI(t,id),`${thL(t,n,id)}<span class="cap"><span class="nm ltr" title="${esc(n)}">${esc(n)}${k?` <small>(${k})</small>`:''}</span><span class="tg ${t}">${esc(L(t==='a'&&ASG[id]?'asgQ':'ty_'+(t==='d'?'r':t)))}</span>${drvOf(t,id)?'':`<span class="needl">${esc(L('needL'))}</span>`}</span>`)}</li>`).join('')}</ul></details>`).join('');
-  }else{
-    const df=new Intl.DateTimeFormat(loc(),{day:'numeric',month:'short'});
-    $('db').innerHTML=`<p class="note">${esc(L('drvNote'))}</p>`+(EXT[c.id]||[]).map(([n,src,u,fs])=>`<details class="box"><summary class="bh"><h3>${ic('cloud')}<span class="ltr">${esc(n)}</span> <small>${esc(src)} · ${fs.length} ${esc(L('file'))}</small></h3>${A(u,esc(L('openF')))}</summary><ul class="it ig">${fs.map(([fn,d,id])=>`<li>${A(id?file(id):u,`${th(id||null,id?'p':null,'sheet',id?'PDF':'OneDrive')}<span class="cap"><span class="nm ltr" title="${esc(fn)}">${esc(fn)}</span><span class="tg">${esc(df.format(pd(d)))}</span></span>`)}</li>`).join('')}</ul></details>`).join('')+[...TY,'etc'].filter(k=>FL[c.id]?.[k]).map((k,ki)=>{const n=FL[c.id][k],t=cntN(n);
-      return `<details class="box${t?'':' z'}"${ki||!t||st.sec?'':' open'} id="sec-${k}"><summary class="bh"><h3>${ic(DK[k])}${esc(L(k))} <small>${t?t+' '+esc(L('file')):esc(L('zero'))}</small></h3></summary>${t?tree(n,k,0):''}</details>`}).join('')+(msN(c.id)?`<details class="box" id="sec-ms"><summary class="bh"><h3>${ic('fold')}${esc(L('msBox'))} <small>${msN(c.id)} ${esc(L('file'))}</small></h3></summary><div class="fx">${msGroups(c.id,false)}</div></details>`:'');
-  }
-  const bx=[...$('db').querySelectorAll(':scope>.box')];
-  if(bx.length>2)$('db').insertAdjacentHTML('afterbegin',`<div class="jp">${bx.map((b,i)=>{const h=b.querySelector('h3'),sm=h.querySelector('small'),n=(sm?.textContent.match(/\d+/)||[''])[0],t=[...h.childNodes].filter(x=>x!==sm&&!x.classList?.contains('sico')).map(x=>x.textContent).join('').trim();return `<button type="button" data-jp="${i}">${h.querySelector('.sico').outerHTML}<span class="ltr">${esc(t)}</span><small>${n}</small></button>`}).join('')}</div>`);
+  const id=c.id,o=secs(id),df=new Intl.DateTimeFormat(loc(),{month:'short'}),D=dues().filter(x=>x.c===id),nx=D.find(x=>x.up);
+  const rows=[...D.filter(x=>x.up),...D.filter(x=>!x.up).reverse(),...items(id).filter(x=>x[1]==='a'&&!x[3]).map(x=>({n:x[0],id:x[2]}))];
+  if(rows.length)o.asg??={b:[]};
+  const nav=[];
+  const S1=(k,t,n,ic,h)=>{nav.push([k,t,n,ic]);return `<section class="sx s-${k}" id="sec-${k}"><h3>${esc(t)}${n?` <small>${n}</small>`:''}</h3>${h}</section>`};
+  const grid=b=>`${b.t?`<h4 class="ltr" style="text-align:start">${esc(b.t)}</h4>`:''}<ul class="dg">${b.x.map(fcard).join('')}</ul>`;
+  let h=nx?`<div class="tk"><span class="big">${nx.d.getDate()}<small>${esc(df.format(nx.d))}</small></span><b class="ltr" style="text-align:start">${esc(nx.n)}</b><span class="s">${esc(rel(nx.d))}, ${esc(tf(nx.d))}</span><span class="ab">${A(subU(nx.id),esc(L(SUBF[nx.id]?'frm':'sbm')))}${ASG[nx.id]?A(file(ASG[nx.id]),esc(L('qn'))):''}</span></div>`:'';
+  for(const k of ['lec','tut','lab','asg','mal','ref','exam','etc'])if(o[k]&&(o[k].b.length||k==='asg'))h+=S1(k,L(k==='asg'?'asgD':k),secN(o[k])+(k==='asg'?rows.length:0),DK[k],(k==='asg'&&rows.length?`<ul class="al">${rows.map(x=>`<li class="${x.up?'up':''}"><span class="ad">${x.d?x.d.getDate()+`<small>${esc(df.format(x.d))}</small>`:'–'}</span><b class="ltr">${esc(x.n)}</b><span class="s">${x.d?esc(x.up?rel(x.d)+', '+tf(x.d):L('closed')):''}</span><span class="ab">${subB(x)}</span></li>`).join('')}</ul>`:'')+o[k].b.map(grid).join(''));
+  if(FL[id].old&&cntN(FL[id].old))h+=S1('old',L('old'),cntN(FL[id].old),'old',tree(FL[id].old,'old',0));
+  if(msN(id))h+=S1('ms',L('msBox'),msN(id),'fold',`<div class="fx">${msGroups(id,false)}</div>`);
+  $('db').innerHTML=h;
+  $('dnav').innerHTML=nav.map(([k,t,n,ic],i)=>`<button type="button" data-nv="${k}"${i?'':' class="on"'}>${svgI(ic)}<span>${esc(t)}</span><small>${n||''}</small></button>`).join('');
+  spy();
 }
+let spyO=null;
+function spy(){
+  spyO?.disconnect();const bs=[...$('dnav').children];
+  spyO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)bs.forEach(b=>{const on='sec-'+b.dataset.nv===e.target.id;if(on&&!b.classList.contains('on')&&innerWidth<=900)$('dnav').scrollLeft=b.offsetLeft-$('dnav').offsetLeft-16;b.classList.toggle('on',on)})}),{root:$('ov').querySelector('.pane'),rootMargin:'-22% 0px -70% 0px'});
+  $('db').querySelectorAll('.sx').forEach(x=>spyO.observe(x));
+}
+const navTop=()=>{const p=$('ov').querySelector('.ph');$('ov').style.setProperty('--nt',innerWidth<=900?-(p.offsetHeight-$('dnav').offsetHeight)+'px':'0px')};
+addEventListener('resize',()=>{if(cur)navTop()});
 function open(id){
   const c=S.find(x=>x.id===id);if(!c)return close(true);
   if(cur!==id)artN=0;const ov=$('ov');ov.style.setProperty('--pk',CK[id]);ov.style.setProperty('--a',CA[id]);art(id);
   cur=id;const lm=LMS[id];
   $('dt').textContent=[lm?.code,TERMS[c.term]].filter(Boolean).join(' · ');
   $('dn').textContent=c.en;
-  $('da').innerHTML=`<bdi>${esc(c.ar)}</bdi> · ${esc(fmt('fileN',tot(c)))} · ${esc(fmt('lmsN',items(id).length))}`;
+  $('da').innerHTML=`<bdi>${esc(c.ar)}</bdi> · ${esc(fmt('fileN',nF(id)))}`;
   $('dlk').innerHTML=(lm?A(lmsC(lm.c),esc(L('onLms'))+' ↗'):'')+(finRows(id).length?`<a class="fin" href="#finals-${esc(id)}" data-fgo="${esc(id)}">${esc(fmt('finCard',finRows(id).length))}</a>`:'')+A(notion(c.notion),esc(L('notion'))+' ↗');
   body();
   $('ov').querySelector('.ph').style.setProperty('--k',CK[id]);$('db').style.setProperty('--k',CK[id]);
-  $('ov').hidden=false;document.body.style.overflow='hidden';$('x').focus();
+  $('ov').hidden=false;navTop();document.body.style.overflow='hidden';$('x').focus();
   const pn=$('ov').querySelector('.pane');pn.scrollTop=0;
-  if(st.sec){const e=$('sec-'+st.sec);st.sec=null;if(e)e.open=true;if(e)requestAnimationFrame(()=>{pn.scrollTop=e.offsetTop-12})}
+  if(st.sec){const e=$('sec-'+st.sec);st.sec=null;if(e)requestAnimationFrame(()=>e.scrollIntoView({block:'start'}))}
 }
 function close(nohash){
   if($('ov').hidden)return;
@@ -978,7 +1080,7 @@ const ART={
 let artN=0;
 function art(id){const [g,c]=ART[id](artN),b=$('dart');b.innerHTML=`<svg viewBox="0 0 460 262" aria-hidden="true">${g}</svg><span class="c">${esc(c)}</span>`;b.title=L('tapA');b.setAttribute('aria-label',c+'. '+L('tapA'))}
 document.addEventListener('click',e=>{
-  const jb=e.target.closest('[data-jp]');if(jb){const x=$('db').querySelectorAll(':scope>.box')[+jb.dataset.jp];x.open=true;x.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+  const jb=e.target.closest('[data-nv]');if(jb){$('sec-'+jb.dataset.nv).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
   if(e.target.closest('#dart')){artN++;art(cur);return}
   const d=e.target.closest('[data-done]');
   if(d){const k=d.dataset.done,on=!DONE.has(k);on?DONE.add(k):DONE.delete(k);try{localStorage.setItem('eaie-done',JSON.stringify([...DONE]))}catch(x){}
