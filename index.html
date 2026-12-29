@@ -1239,7 +1239,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#grid',S.flatMap(c=>[...FL
 all();fromHash();
 }
 </script>
-<!-- Christmas look: switches itself off on 8 Jan 2027. To remove it earlier, delete from here to "end Christmas look". -->
+<!-- New Year look: switches itself off on 8 Jan 2027. To remove it earlier, delete from here to "end New Year look". -->
 <style>
 html.xm{--co:light-dark(#0d5a41,#0c4a36);--coT:light-dark(#0d5a41,#9fe0c3);--pale:light-dark(#edf5f1,#10231d)}
 html.xm body .hero{background:#0c4a36;padding-top:clamp(30px,3vw,42px);padding-bottom:clamp(58px,6vw,84px)}
@@ -1281,7 +1281,7 @@ if(hero&&Date.now()<new Date(2027,0,8).getTime()){
   const L=()=>{const d=document.createElement('div');d.className='xl';d.setAttribute('aria-hidden','true');d.innerHTML=`<svg viewBox="0 0 2720 46"><path class="w" d="${w}"/>${s}</svg>`;return d};
   hero.append(L());document.querySelector('#ov .ph')?.append(L());
   hero.insertAdjacentHTML('beforeend','<svg class="xd" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"><path class="r" d="M0 48V22C150 2 300 6 470 22S790 34 930 14 1130 4 1200 16V48Z"/><path class="f" d="M0 48V34C130 16 270 18 400 32S680 44 820 28 1080 14 1200 32V48Z"/></svg><canvas class="xs" aria-hidden="true"></canvas>');
-  const tm=hero.querySelector('.term');if(tm){const q=document.createElement('div');q.className='xt';tm.before(q);q.append(tm)}tm?.insertAdjacentHTML('afterend','<span class="xg"><span class="e">Merry Christmas and a happy 2027</span><span class="a">كل سنة وإنتم طيبين</span></span>');
+  const tm=hero.querySelector('.term');if(tm){const q=document.createElement('div');q.className='xt';tm.before(q);q.append(tm)}tm?.insertAdjacentHTML('afterend','<span class="xg"><span class="e">Happy New Year 2027</span><span class="a">كل سنة وإنتم طيبين</span></span>');
   hero.querySelector('.chip')?.insertAdjacentHTML('beforeend','<g transform="translate(416 124) rotate(16)" pointer-events="none"><path d="M-40-4C-38-48-14-82 24-80 52-78 68-56 72-28 58-42 48-40 40-4Z" fill="#d92d3c"/><path d="M24-80C52-78 68-56 72-28 64-37 57-39 51-32 50-52 42-70 24-80Z" fill="#a51b29"/><rect x="-50" y="-13" width="100" height="25" rx="12.500" fill="#fff"/><circle cx="72" cy="-22" r="12.500" fill="#fff"/></g>');
   hero.querySelector('.lang')?.insertAdjacentHTML('beforebegin','<button type="button" class="xb" aria-pressed="true" aria-label="Snow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.300 7l17.400 10M20.700 7L3.300 17M9 3.500l3 2.500 3-2.500M9 20.500l3-2.500 3 2.500M3 11l3.500-1.500L6 5.500M21 13l-3.500 1.500.5 4M3 13l3.500 1.500-.5 4M21 11l-3.500-1.500.5-4"/></svg></button>');
   const cv=hero.querySelector('.xs'),g=cv.getContext('2d'),B=hero.querySelector('.xb'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1296,7 +1296,7 @@ if(hero&&Date.now()<new Date(2027,0,8).getTime()){
   document.addEventListener('visibilitychange',go);let W0=0;new ResizeObserver(()=>{if(hero.clientWidth!==W0||Math.abs(hero.clientHeight-Y)>4){W0=hero.clientWidth;size()}}).observe(hero);set();
 }}
 </script>
-<!-- end Christmas look -->
+<!-- end New Year look -->
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
