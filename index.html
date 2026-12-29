@@ -830,7 +830,7 @@ const LMS={
   ['Extra Material',[['Fourier 1','r',1128],['Fourier 2','r',1129],['Fourier 3','r',1130]]]]},
  dld:{c:97,code:'ELE231',g:[
   ['Lectures',[['01 - Introduction','r',1112],['02 - Binary Systems 1','r',1102],['03 - Binary Systems 2','r',1107],['04 - Boolean Algebra 1','r',1103],['05 - Boolean Algebra 2','r',1105],['06 - Gate Level Minimization','r',1106],['07 - Combinational Circuits 1','r',1104],['08 - Combinational Circuits 2','r',1108],['09 - Magnitude Comparator','r',1109],['10 - Sequential Circuits 1','r',1110],['11 - Sequential Circuits 2','r',1111]]],
-  ['Tutorials Material',[['General Rules','r',915],['All Sheets','r',885],['1- Sheet 1','r',798],['2- Sheet 1_2','r',860],['3- IEEE754','r',861],["4- Signed 2'sC",'r',862],['5- Boolean Algebra','r',1016],['6- Kmap Minimization','r',1017],['7- Combinational Circuit Design','r',1149],['8- Adders, Decoders and MUXs','r',1150],['Sheet 7 - Synchronous Sequential Circuits','d','11d384q_ssOfiBBe9DiA7B7xThaDGE5qS'],['Sheet 7 - Synchronous Sequential Circuits with answer','d','1DkrIlMvSzrWI9m149o1K22vuIOZ2lPi7']]],
+  ['Tutorials Material',[['General Rules','r',915],['All Sheets','r',885],['1- Sheet 1','r',798],['2- Sheet 1_2','r',860],['3- IEEE754','r',861],["4- Signed 2'sC",'r',862],['5- Boolean Algebra','r',1016],['6- Kmap Minimization','r',1017],['7- Combinational Circuit Design','r',1149],['8- Adders, Decoders and MUXs','r',1150],['Section Notes - Sheet 7 Solved','d','1DkrIlMvSzrWI9m149o1K22vuIOZ2lPi7']]],
   ['Tutorial Assignments',[['Assignment 1','a',805,'2026-10-17T23:59'],['Assignment 2','a',864,'2026-10-31T23:59']]],
   ['Lab Material',[['TinkerCad Lab','r',863]]],
   ['Lab Assignments',[['Digital Design Lab Assignment 1','a',772,'2026-10-10T23:59'],['Digital Design Lab Assignment 2','a',806,'2026-10-17T23:59'],['Digital Design Lab Assignment 3','a',865,'2026-10-31T23:59'],['Lab bonus circuit','a',1176]]],
@@ -911,7 +911,7 @@ const fileU=(id,k)=>k==='n'?id:k==='l'?fold(id):file(id);
 const cntN=n=>n[0].length+n[1].reduce((s,x)=>s+cntN(x[1]),0);
 // One file, one place: files already on the LMS list and byte-identical copies are dropped from the Drive tree.
 // 1Rswo4hAQ + 1DQZIiBcS: Logic lectures 12 and 13, cancelled this term.
-const PRE=new Set('1Rswo4hAQ 1DQZIiBcS 18nICogVG 1gC9wbd74 1XdMOqh9r 16KpphHGr 1bm7mNX8F 1EmZqY53l 11bdNGtSP 1-CHt0Lqe 10LequcfV 1C6tZrAqf 1coLQCulP 1wn8ho956 1kojg4xH3 1MVRmM8Ic 1AmVFgw4R 136g9n50E 1ZfxDvpjF 1265DW2xF 15L09uvTo 1Bj7g0WSM 18VoM1Qj7 1tzb-r9Sw 1eLa3f8kU 1DxfZ6amG'.split(' '));
+const PRE=new Set('11d384q_s 1Rswo4hAQ 1DQZIiBcS 18nICogVG 1gC9wbd74 1XdMOqh9r 16KpphHGr 1bm7mNX8F 1EmZqY53l 11bdNGtSP 1-CHt0Lqe 10LequcfV 1C6tZrAqf 1coLQCulP 1wn8ho956 1kojg4xH3 1MVRmM8Ic 1AmVFgw4R 136g9n50E 1ZfxDvpjF 1265DW2xF 15L09uvTo 1Bj7g0WSM 18VoM1Qj7 1tzb-r9Sw 1eLa3f8kU 1DxfZ6amG'.split(' '));
 const DROP={de:/Malazem\/(Differential Equations|Final Revision 2025|Numerical Analysis)$/,circ:/^old\/Fall 2020\/Lectures$/};
 const USED={};
 for(const c of S){const u=USED[c.id]=new Map();for(const [,xs] of LMS[c.id].g)for(const [,t,id] of xs){const d=drvOf(t,id);if(d)u.set(d,'')}
