@@ -910,7 +910,8 @@ const A=(u,inner,cls)=>`<a href="${esc(u)}" target="_blank" rel="noopener"${cls?
 const fileU=(id,k)=>k==='n'?id:k==='l'?fold(id):file(id);
 const cntN=n=>n[0].length+n[1].reduce((s,x)=>s+cntN(x[1]),0);
 // One file, one place: files already on the LMS list and byte-identical copies are dropped from the Drive tree.
-const PRE=new Set('18nICogVG 1gC9wbd74 1XdMOqh9r 16KpphHGr 1bm7mNX8F 1EmZqY53l 11bdNGtSP 1-CHt0Lqe 10LequcfV 1C6tZrAqf 1coLQCulP 1wn8ho956 1kojg4xH3 1MVRmM8Ic 1AmVFgw4R 136g9n50E 1ZfxDvpjF 1265DW2xF 15L09uvTo 1Bj7g0WSM 18VoM1Qj7 1tzb-r9Sw 1eLa3f8kU 1DxfZ6amG'.split(' '));
+// 1Rswo4hAQ + 1DQZIiBcS: Logic lectures 12 and 13, cancelled this term.
+const PRE=new Set('1Rswo4hAQ 1DQZIiBcS 18nICogVG 1gC9wbd74 1XdMOqh9r 16KpphHGr 1bm7mNX8F 1EmZqY53l 11bdNGtSP 1-CHt0Lqe 10LequcfV 1C6tZrAqf 1coLQCulP 1wn8ho956 1kojg4xH3 1MVRmM8Ic 1AmVFgw4R 136g9n50E 1ZfxDvpjF 1265DW2xF 15L09uvTo 1Bj7g0WSM 18VoM1Qj7 1tzb-r9Sw 1eLa3f8kU 1DxfZ6amG'.split(' '));
 const DROP={de:/Malazem\/(Differential Equations|Final Revision 2025|Numerical Analysis)$/,circ:/^old\/Fall 2020\/Lectures$/};
 const USED={};
 for(const c of S){const u=USED[c.id]=new Map();for(const [,xs] of LMS[c.id].g)for(const [,t,id] of xs){const d=drvOf(t,id);if(d)u.set(d,'')}
