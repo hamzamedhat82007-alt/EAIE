@@ -244,10 +244,50 @@ body .ql a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(18,64,22
 .dl a.urg .when,.dl a.urg .tm,.dl a.urg small{color:#1a0800}
 .none{padding:28px;border-radius:16px;border:1.5px dashed var(--ln);color:var(--mu);text-align:center}
 </style>
-<nav class="snav" id="snav" aria-label="Sections"><div class="snw"><a class="sb ltr" href="#top-hero"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="13" width="38" height="38" rx="9" fill="currentColor"/><path d="M23.5 22.5V41.5M23.5 22.5H35M23.5 32H31M23.5 41.5H35" fill="none" stroke="var(--bg)" stroke-width="4" stroke-linecap="round"/></svg>EAIE</a><div class="sl"><a href="#due" data-t="dTitle">Coming up</a><a href="#browse" data-t="cTitle">Courses</a><a href="#finals-all" data-fgo="" data-t="qlFin">Final exams</a><a href="#calendar" data-t="calTitle">LMS calendar</a><a href="#mainstream" data-t="mTitle">Mainstream drives</a></div></div></nav>
+<nav class="snav" id="snav" aria-label="Sections"><div class="snw"><a class="sb ltr" href="#top-hero"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="13" width="38" height="38" rx="9" fill="currentColor"/><path d="M23.5 22.5V41.5M23.5 22.5H35M23.5 32H31M23.5 41.5H35" fill="none" stroke="var(--bg)" stroke-width="4" stroke-linecap="round"/></svg>EAIE</a><div class="sl"><a href="#due" data-t="dTitle">Coming up</a><a href="#exams" data-t="exNav">Exam schedule</a><a href="#browse" data-t="cTitle">Courses</a><a href="#finals-all" data-fgo="" data-t="qlFin">Final exams</a><a href="#calendar" data-t="calTitle">LMS calendar</a><a href="#mainstream" data-t="mTitle">Mainstream drives</a></div></div></nav>
 <section class="band" id="due"><div class="wrap">
   <div class="dh"><div><h2 class="sec" data-t="dTitle">Coming up</h2><p data-t="dLead">Upcoming LMS submissions, soonest first.</p></div></div>
   <div class="dl" id="dl"></div>
+</div></section>
+
+<style>
+#exams{padding-top:0}
+.xt2{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:4px}
+.xt2 th{padding:0 18px 2px;text-align:start;font:600 14px var(--hd);color:var(--mu)}
+.xt2 td{padding:12px 18px;background:color-mix(in srgb,var(--k) 8%,var(--bg));vertical-align:middle}
+.xt2 td:first-child{width:150px;padding:0;background:color-mix(in srgb,var(--k) 80%,#000);color:#fff;border-start-start-radius:16px;border-end-start-radius:16px}
+.xt2 td:last-child{border-start-end-radius:16px;border-end-end-radius:16px;text-align:end}
+.xt2 .dt2{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;padding:12px 16px}
+.xt2 .dt2 b{grid-row:1/3;font:700 34px/1 var(--hd);min-width:40px;text-align:center}.xt2 .dt2 span{font:600 15px/1.25 var(--hd)}.xt2 .dt2 small{font-size:13.5px;line-height:1.25}
+.xt2 .nm b{display:block;font:600 18px/1.25 var(--hd)}.xt2 .nm small{color:var(--mu);font-size:14px}
+:lang(ar) .xt2 .nm b{text-align:right!important}
+.xt2 .pr{font-weight:600;white-space:nowrap}.xt2 .gp{white-space:nowrap}
+.xt2 .lf span{display:inline-block;white-space:nowrap;font-weight:600}
+.xt2 .nx .lf span{padding:4px 12px;border-radius:999px;background:#ffd166;color:#1a1405}
+.xt2 .nx td{background:color-mix(in srgb,var(--k) 17%,var(--bg))}.xt2 .nx td:first-child{background:color-mix(in srgb,var(--k) 80%,#000)}
+.xt2 .ov2 td{opacity:.55}
+.xt2 a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;background:var(--bg);font-weight:600;font-size:14.5px;text-decoration:none;white-space:nowrap}.xt2 a:hover{box-shadow:0 0 0 2px var(--k)}
+.xt2 .ml2{display:none}
+.xn{margin:10px 0 0;color:var(--mu);font-size:14.5px;max-width:75ch}
+.ev.ex{background:color-mix(in srgb,var(--k) 80%,#000)!important;color:#fff!important;font-weight:600}
+#da .exd{display:block;margin-top:6px;font-weight:600}
+@media(max-width:820px){
+.xt2,.xt2 tbody{display:block}.xt2 thead{display:none}
+.xt2 tr{display:grid;grid-template-columns:84px minmax(0,1fr) auto;border-radius:16px;overflow:hidden;margin-bottom:10px;background:color-mix(in srgb,var(--k) 8%,var(--bg))}
+.xt2 .nx{background:color-mix(in srgb,var(--k) 17%,var(--bg))}
+.xt2 td{display:block;padding:0 14px}.xt2 td,.xt2 .nx td{background:none}
+.xt2 td:first-child,.xt2 .nx td:first-child{grid-row:1/5;width:auto;background:color-mix(in srgb,var(--k) 80%,#000);display:grid;place-items:center;border-radius:0}
+.xt2 .dt2{display:flex;flex-direction:column;gap:2px;padding:10px 4px;text-align:center}
+.xt2 .nm{grid-column:2/4;padding-top:12px}.xt2 .nm b{font-size:17px}
+.xt2 .pr{grid-column:2;padding-top:6px;font-size:15px}.xt2 .lf{grid-column:3;grid-row:2;padding-top:6px;font-size:15px}
+.xt2 .nx .lf span{padding:1px 10px}
+.xt2 .gp{grid-column:2/4;font-size:14px;color:var(--mu)}.xt2 .ml2{display:inline}
+.xt2 td:last-child{grid-column:2/4;text-align:start;padding-block:8px 12px}}
+</style>
+<section class="band" id="exams"><div class="wrap">
+  <div class="dh"><div><h2 class="sec" data-t="exTitle">Final exam schedule</h2><p id="exl"></p></div></div>
+  <table class="xt2"><thead><tr><th data-t="exDate">Date</th><th data-t="exCourse">Course</th><th data-t="exPer">Period</th><th data-t="exLeft">Time left</th><th data-t="exGap">Free days before it</th><th></th></tr></thead><tbody id="exb"></tbody></table>
+  <p class="xn" data-t="exNote">From the Examination Office schedule dated 4 December 2026. Halls and seat numbers were not out yet, so check your own schedule before each exam.</p>
 </div></section>
 
 <style>
@@ -870,7 +910,7 @@ const T={
   file:'ملف',zero:'لسه فاضي',openF:'افتح الفولدر ↗',notion:'Notion',drive:'الدرايف',onLms:'على الـ LMS',tDrv:'الملفات',
   ty_r:'ملف',ty_a:'تسليم',ty_f:'فولدر',ty_u:'لينك',ty_x:'مقفول',restr:'متاح لجروب معيّن بس',
   deadlines:'مواعيد التسليم',back:'كل المواد',sgC:'المواد',sgF:'امتحانات الفاينال',sgD:'الملفات',sgAll:'شوف كل النتايج ({n}) ↓',sgNone:'مفيش حاجة بالاسم ده. جرّب كلمة تانية',sgCourse:'مادة',closed:'خلص',lmsNote:'الملفات بتفتح من نسخة على جوجل درايف، فبتشتغل حتى لو الـ LMS واقع. اللي مكتوب عليه "LMS بس" محتاج الموقع يكون شغال وتسجّل دخول.',needL:'LMS بس',asgQ:'الأسئلة PDF',drvNote:'كل ملف بيفتح لوحده على طول. الملفات متخزنة على جوجل درايف، فهتفتح في العارض بتاعه.',etc:'ملفات تانية',inDrv:'الفولدر على الدرايف ↗',kt_p:'PDF',kt_s:'Slides',kt_d:'Word',kt_v:'فيديو',kt_i:'صورة',kt_o:'ملف',kt_l:'فولدر',kt_k:'اختصار',kt_n:'OneDrive',fTitle:'{n} ملف فيه كلمة البحث، من الـ LMS والدرايف',revs:'مراجعات الفاينال',revLink:'المراجعة',revSum:'{n} مراجعة فاينال',noFin:'مفيش امتحانات فاينال سابقة على الدرايفات',tapA:'دوس على الرسمة تتغير',pick:'اختارلي امتحان أحله',mk:'حليته',mk0:'علّم إنك حليته',solv:'حليت لحد دلوقتي',solvH:'العلامات بتتحفظ على جهازك إنت بس.',solvAll:'خلصتهم كلهم، برافو عليك!',exs:'امتحانات',finTitle:'الامتحانات الفاينال',finLead:'امتحانات الفاينال القديمة لكل مادة من كل الدرايفات، متقسمة حسب البرنامج، الأحدث الأول. ولو الامتحان ليه إجابة هتلاقيها جنبه على طول.',fOpen:'افتح',exam:'الامتحان',noAns:'من غير إجابة',finEmpty:'مفيش امتحانات فاينال للمادة دي على الدرايف لسه.',finSum:'{n} امتحان · {m} ليهم إجابات',extras:'تجميعات وإجابات زيادة',finCard:'{n} امتحان فاينال',finOpen:'افتح صفحة الامتحانات الفاينال',home:'الرئيسية',finMeta:'كل المواد · من كل الدرايفات',finQ:'فلتر بالسنة أو الترم… مثلًا 2023 أو Fall',finAns:'اللي ليها إجابة بس',thTerm:'الترم',thYear:'السنة',thFiles:'الملفات',stEx:'امتحان',stAn:'ليهم إجابة',stGr:'مجموعة',stRv:'مراجعة',finNone:'مفيش امتحان بالفلتر ده',withA:'{n} بإجابة',qlFin:'الامتحانات الفاينال',qlFinS:'كل المواد',finTag:'فاينال',finTag2:'فاينال',fMore:'و{n} كمان، اكتب كلمة أدق عشان تلاقي اللي عايزه.',
-  nTitle:'آخر الإضافات على الدرايف',calTitle:'تقويم الـ LMS',calLead:'كل التسليمات والمحاضرات اللي على تقويم الـ LMS. دوس على أي يوم تشوف فيه إيه.',calToday:'النهارده',calNone:'مفيش حاجة في اليوم ده',calClass:'محاضرة',calDue:'تسليم',snap:'بيانات الدرايف والـ LMS متاخدة يوم 23 ديسمبر 2026. الفولدرات واللينكات نفسها بتتحدث لوحدها، بس مواعيد التسليم ممكن تتغير، فاتأكد منها على الـ LMS.',
+  nTitle:'آخر الإضافات على الدرايف',calTitle:'تقويم الـ LMS',calLead:'كل التسليمات والمحاضرات اللي على تقويم الـ LMS. دوس على أي يوم تشوف فيه إيه.',calToday:'النهارده',calNone:'مفيش حاجة في اليوم ده',exTitle:'جدول امتحانات الفاينال',exNav:'جدول الفاينال',exDate:'التاريخ',exCourse:'المادة',exPer:'الفترة',exLeft:'فاضل',exGap:'أيام فاضية قبله',exNote:'من جدول مكتب الامتحانات بتاريخ 4 ديسمبر 2026. اللجان وأرقام الجلوس مكانتش نزلت، فراجع جدولك الشخصي قبل كل امتحان.',exP1:'الفترة الأولى',exP2:'الفترة التانية',exD1:'يوم واحد',exD2:'يومين',exDn:'{n} أيام',exNext:'أول امتحان جاي {n}،',exAll:'الامتحانات خلصت. مبروك!',exDone:'خلص',exPast:'{n} امتحان سابق',exCal:'الفاينال',calClass:'محاضرة',calDue:'تسليم',snap:'بيانات الدرايف والـ LMS متاخدة يوم 23 ديسمبر 2026. الفولدرات واللينكات نفسها بتتحدث لوحدها، بس مواعيد التسليم ممكن تتغير، فاتأكد منها على الـ LMS.',
   mTitle:'درايفات Mainstream',mLead:'ملفات دفعات Mainstream اللي فاتت. اختار المادة وبعدها النوع.',mc_lec:'محاضرات',mc_tut:'شيتات وسكاشن',mc_lab:'لاب',mc_asg:'أسايمنتات',mc_mid:'ميدترم وكويزات',mc_fin:'فاينال',mc_mal:'ملازم وملخصات',mc_ref:'مراجع',mc_etc:'تانية',msOther:'مواد تانية',msSum:'{n} ملف من {g} فولدر',msBox:'من درايفات Mainstream',foot:'لو في فولدر ناقص أو لينك مش بيفتح معاك، كلّم مسؤول الماتريالز.'},
  en:{dept:'Electronics & AI Engineering',h1:'Everything for the term, on one page',lead:'Deadlines, LMS lectures and sheets, and Drive folders for every course. Tap a pin on the chip or pick a course below.',sl:'Search for a course or file',sp:'Search a course or file… e.g. Sheet 5 or ELE231',
   subs:'courses',dueWeek:'due this week',lmsItems:'items on the LMS',files:'files',asgD:'Assignments & deadlines',qn:'Questions',qnL:'Questions (LMS)',answ:'Answer',sbm:'Submit on the LMS',frm:'Submit on the form',
@@ -883,7 +923,7 @@ const T={
   file:'files',zero:'Empty for now',openF:'Open folder ↗',notion:'Notion',drive:'Drive',onLms:'On the LMS',tDrv:'Files',
   ty_r:'File',ty_a:'Submit',ty_f:'Folder',ty_u:'Link',ty_x:'Locked',restr:'Only open to one group',
   back:'All courses',deadlines:'Deadlines',sgC:'Courses',sgF:'Final exams',sgD:'Files',sgAll:'See all {n} results ↓',sgNone:'Nothing matches that. Try another word',sgCourse:'Course',closed:'Closed',lmsNote:'Files open from a Google Drive copy, so they work even when the LMS is down. Anything marked “LMS only” needs the LMS to be up and your login.',needL:'LMS only',asgQ:'Questions PDF',drvNote:'Each file opens on its own. They are stored on Google Drive, so they open in its viewer.',etc:'Other files',inDrv:'Folder on Drive ↗',kt_p:'PDF',kt_s:'Slides',kt_d:'Word',kt_v:'Video',kt_i:'Image',kt_o:'File',kt_l:'Folder',kt_k:'Shortcut',kt_n:'OneDrive',fTitle:'{n} files match, from the LMS and Drive',revs:'Final revision sheets',revLink:'Revision',revSum:'{n} final revision sheets',noFin:'No past final exams on the drives',tapA:'Tap the drawing to change it',pick:'Pick an exam for me',mk:'Solved',mk0:'Mark as solved',solv:'Solved so far',solvH:'Your marks are saved on this device only.',solvAll:'You solved every one. Well done!',exs:'Exams',finTitle:'Final exams',finLead:'Past finals for every course from all the drives, grouped by program, newest first. When an answer exists, it sits right next to its exam.',fOpen:'Open',exam:'Exam',noAns:'No answer',finEmpty:'No final exams for this course on the Drive yet.',finSum:'{n} exams · {m} with answers',extras:'Collections & extra answers',finCard:'{n} final exams',finOpen:'Open the final exams page',home:'Home',finMeta:'All courses · every drive',finQ:'Filter by year or term… e.g. 2023 or Fall',finAns:'With answers only',thTerm:'Term',thYear:'Year',thFiles:'Files',stEx:'exams',stAn:'with answers',stGr:'groups',stRv:'revision sheets',finNone:'No exams match this filter',withA:'{n} with answers',qlFin:'Final exams',qlFinS:'All courses',finTag:'Final',finTag2:'Finals',fMore:'{n} more. Type a more exact word to narrow it down.',
-  nTitle:'Newest on the Drive',calTitle:'LMS calendar',calLead:'Every submission and class on the LMS calendar. Tap a day to see what is on it.',calToday:'Today',calNone:'Nothing on this day',calClass:'Class',calDue:'Due',snap:'Drive and LMS data were taken on 23 December 2026. The folders and links stay live, but deadlines can change, so check them on the LMS.',
+  nTitle:'Newest on the Drive',calTitle:'LMS calendar',calLead:'Every submission and class on the LMS calendar. Tap a day to see what is on it.',calToday:'Today',calNone:'Nothing on this day',exTitle:'Final exam schedule',exNav:'Exam schedule',exDate:'Date',exCourse:'Course',exPer:'Period',exLeft:'Time left',exGap:'Free days before it',exNote:'From the Examination Office schedule dated 4 December 2026. Halls and seat numbers were not out yet, so check your own schedule before each exam.',exP1:'First period',exP2:'Second period',exD1:'1 day',exD2:'2 days',exDn:'{n} days',exNext:'Next exam: {n},',exAll:'All exams are done. Congratulations!',exDone:'Done',exPast:'{n} past finals',exCal:'Final exam',calClass:'Class',calDue:'Due',snap:'Drive and LMS data were taken on 23 December 2026. The folders and links stay live, but deadlines can change, so check them on the LMS.',
   mTitle:'Mainstream drives',mLead:'Files from earlier Mainstream classes. Pick a course, then a type.',mc_lec:'Lectures',mc_tut:'Sheets & tutorials',mc_lab:'Lab',mc_asg:'Assignments',mc_mid:'Midterms & quizzes',mc_fin:'Finals',mc_mal:'Malazem & notes',mc_ref:'References',mc_etc:'Other',msOther:'Other courses',msSum:'{n} files from {g} folders',msBox:'From the Mainstream drives',foot:'If a folder is missing or a link won’t open for you, contact the materials coordinator.'}
 };
 const st={lang:'en',q:'',tab:'lms',fin:'de',ms:'de'};
@@ -1064,6 +1104,7 @@ function sgMove(d){
   const el=xs[sgI];if(el){el.classList.add('on');el.scrollIntoView({block:'nearest'});$('q').setAttribute('aria-activedescendant',el.id)}else $('q').removeAttribute('aria-activedescendant');
 }
 function render(){
+  exRender();
   const q=st.q.trim(),r=list(),D=dues(),ql=q.toLowerCase();
   const fq=hits(q);
   $('res').textContent=fmt(q?'resq':'res',r.length);
@@ -1114,7 +1155,7 @@ function open(id){
   cur=id;const lm=LMS[id];
   $('dt').textContent=[lm?.code,TERMS[c.term]].filter(Boolean).join(' · ');
   $('dn').textContent=c.en;
-  $('da').innerHTML=`<bdi>${esc(c.ar)}</bdi> · ${esc(fmt('fileN',nF(id)))}`;
+  $('da').innerHTML=`<bdi>${esc(c.ar)}</bdi> · ${esc(fmt('fileN',nF(id)))}`+EXAMS.filter(x=>x.c===id).map(x=>`<span class="exd">${esc(L('exCal'))}: ${esc(new Intl.DateTimeFormat(loc(),{weekday:'long',day:'numeric',month:'long'}).format(x.d))}, ${esc(exP(x.p))}</span>`).join('');
   $('dlk').innerHTML=(lm?A(lmsC(lm.c),'LMS ↗'):'')+(finRows(id).length?`<a class="fin" href="#finals-${esc(id)}" data-fgo="${esc(id)}">${esc(fmt('finCard',finRows(id).length))}</a>`:'')+A(notion(c.notion),esc(L('notion'))+' ↗');
   body();
   $('ov').querySelector('.ph').style.setProperty('--k',CK[id]);$('db').style.setProperty('--k',CK[id]);
@@ -1172,7 +1213,16 @@ const CALX=['2026-11-04','2026-11-11','2026-11-18','2026-11-25','2026-12-02','20
 const CK={de:'#1240e0',dld:'#0f9d8a',circ:'#d9480f',prog:'#7c3aed',phys:'#c2186b',ss:'#2f9e44'};
 const cs={m:null,sel:null};
 const ymd=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
-function calEv(){return dues().map(x=>({c:x.c,n:x.n,u:subU(x.id),d:x.d})).concat(CALX).sort((a,b)=>a.d-b.d)}
+// Final exams: [course, date, period 1 or 2], from the Examination Office schedule of 4 December 2026.
+const EXAMS=[['prog','2027-01-02',1],['dld','2027-01-05',2],['phys','2027-01-09',2],['de','2027-01-12',1],['ss','2027-01-16',1],['circ','2027-01-21',2]].map(([c,d,p])=>({c,p,d:pd(d+'T00:00')}));
+const exP=p=>L(p===1?'exP1':'exP2'),nDay=n=>n===1?L('exD1'):n===2?L('exD2'):fmt('exDn',n);
+function exRender(){
+  const t=day0(new Date()),df=o=>new Intl.DateTimeFormat(loc(),o),nx=EXAMS.find(x=>x.d>=t),wd=df({weekday:'long'}),mo=df({month:'long'});
+  $('exl').textContent=nx?fmt('exNext',SHORT[nx.c])+' '+rel(nx.d).toLowerCase()+'.':L('exAll');
+  $('exb').innerHTML=EXAMS.map((x,i)=>{const c=S.find(y=>y.id===x.c),g=i?Math.round((x.d-EXAMS[i-1].d)/864e5)-1:0,n=finRows(x.c).length;
+    return `<tr class="${x===nx?'nx':x.d<t?'ov2':''}" style="--k:${CK[x.c]}"><td><div class="dt2"><b>${x.d.getDate()}</b><span>${esc(mo.format(x.d))}</span><small>${esc(wd.format(x.d))}</small></div></td><td class="nm"><b class="ltr" style="text-align:start">${esc(c.en)}</b><small><span class="ltr">${esc(LMS[x.c].code)}</span> · <bdi>${esc(c.ar)}</bdi></small></td><td class="pr">${esc(exP(x.p))}</td><td class="lf"><span>${esc(x.d<t?L('exDone'):rel(x.d))}</span></td><td class="gp">${g?`<span class="ml2">${esc(L('exGap'))}: </span>${esc(nDay(g))}`:''}</td><td>${n?`<a href="#finals-${x.c}" data-fgo="${x.c}">${esc(fmt('exPast',n))}</a>`:''}</td></tr>`}).join('');
+}
+function calEv(){return dues().map(x=>({c:x.c,n:x.n,u:subU(x.id),d:x.d})).concat(CALX,EXAMS.map(x=>({c:x.c,n:L('exCal')+' - '+SHORT[x.c],d:x.d,x:x.p}))).sort((a,b)=>a.d-b.d)}
 function cal(){
   const E=calEv(),now=new Date(),by={};for(const x of E)(by[ymd(x.d)]??=[]).push(x);
   if(!cs.m)cs.m=new Date(now.getFullYear(),now.getMonth(),1);
@@ -1184,11 +1234,11 @@ function cal(){
   for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
     if(i===35&&d.getMonth()!==m)break;
     const xs=by[ymd(d)]||[],cls=['cd',d.getMonth()!==m?'out':'',+d===+day0(now)?'td':'',+d===+cs.sel?'sel':''].filter(Boolean).join(' ');
-    h+=`<button type="button" class="${cls}" data-cd="${+d}" aria-label="${esc(new Intl.DateTimeFormat(loc(),{dateStyle:'full'}).format(d))}${xs.length?' · '+xs.length:''}"><span class="n">${d.getDate()}</span>${xs.slice(0,3).map(x=>`<span class="ev ltr${x.cl?' cl':''}" style="--k:${CK[x.c]}">${esc(x.n)}</span>`).join('')}${xs.length>3?`<span class="mr">+${xs.length-3}</span>`:''}<span class="dots">${xs.slice(0,4).map(x=>`<i style="--k:${CK[x.c]}"></i>`).join('')}</span></button>`}
+    h+=`<button type="button" class="${cls}" data-cd="${+d}" aria-label="${esc(new Intl.DateTimeFormat(loc(),{dateStyle:'full'}).format(d))}${xs.length?' · '+xs.length:''}"><span class="n">${d.getDate()}</span>${xs.slice(0,3).map(x=>`<span class="ev ltr${x.cl?' cl':''}${x.x?' ex':''}" style="--k:${CK[x.c]}">${esc(x.n)}</span>`).join('')}${xs.length>3?`<span class="mr">+${xs.length-3}</span>`:''}<span class="dots">${xs.slice(0,4).map(x=>`<i style="--k:${CK[x.c]}"></i>`).join('')}</span></button>`}
   $('cgrid').innerHTML=h;
   $('cleg').innerHTML=S.map(c=>`<span><i style="--k:${CK[c.id]}"></i>${esc(SHORT[c.id])}</span>`).join('');
   const xs=by[ymd(cs.sel)]||[],tm=new Intl.DateTimeFormat(loc(),{hour:'numeric',minute:'2-digit'});
-  $('cday').innerHTML=`<h3>${esc(new Intl.DateTimeFormat(loc(),{weekday:'long',day:'numeric',month:'long'}).format(cs.sel))}</h3>`+(xs.length?`<ul>${xs.map(x=>`<li>${A(x.u,`<time>${esc(tm.format(x.d))}${x.e?' – '+esc(tm.format(x.e)):''}</time><b class="ltr" style="text-align:start">${esc(x.n)}</b><small>${esc(L(x.cl?'calClass':'calDue'))} · ${esc(SHORT[x.c])} · <span class="ltr">${esc(LMS[x.c].code)}</span></small>`).replace('<a ',`<a style="--k:${CK[x.c]}" `)}</li>`).join('')}</ul>`:`<div class="none">${esc(L('calNone'))}</div>`);
+  $('cday').innerHTML=`<h3>${esc(new Intl.DateTimeFormat(loc(),{weekday:'long',day:'numeric',month:'long'}).format(cs.sel))}</h3>`+(xs.length?`<ul>${xs.map(x=>`<li>${(x.x?(u,h)=>`<a href="#finals-${x.c}" data-fgo="${x.c}">${h}</a>`:A)(x.u,`<time>${esc(x.x?exP(x.x):tm.format(x.d))}${x.e?' – '+esc(tm.format(x.e)):''}</time><b class="ltr" style="text-align:start">${esc(x.n)}</b><small>${esc(L(x.x?'exCal':x.cl?'calClass':'calDue'))} · ${esc(SHORT[x.c])} · <span class="ltr">${esc(LMS[x.c].code)}</span></small>`).replace('<a ',`<a style="--k:${CK[x.c]}" `)}</li>`).join('')}</ul>`:`<div class="none">${esc(L('calNone'))}</div>`);
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-cm]');if(b){const k=+b.dataset.cm,n=new Date();cs.m=k?new Date(cs.m.getFullYear(),cs.m.getMonth()+k,1):new Date(n.getFullYear(),n.getMonth(),1);if(!k)cs.sel=day0(n);cal();return}
