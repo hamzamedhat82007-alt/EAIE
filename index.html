@@ -1307,8 +1307,8 @@ const ymd=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
 // Final exams: [course, date, period 1 or 2], from the Examination Office schedule of 4 December 2026.
 const EXAMS=[['prog','2027-01-02',1,'505A'],['dld','2027-01-05',2,'261'],['phys','2027-01-09',2,'261'],['de','2027-01-12',1,'261'],['ss','2027-01-16',1,'261'],['circ','2027-01-21',2,'261']].map(([c,d,p,h])=>({c,p,h,d:pd(d+'T00:00')}));
 const exP=p=>L(p===1?'exP1':'exP2')+(st.lang==='ar'?'، ':', ')+L('exT'+p),nDay=n=>n===1?L('exD1'):n===2?L('exD2'):fmt('exDn',n);
-// An exam counts as done 3 hours after it starts: 12:00 for the first period, 16:30 for the second.
-const exOver=x=>Date.now()>=+x.d+(x.p===1?12:16.5)*36e5,exCount=()=>EXAMS.filter(exOver).length;let exN=-1;
+// An exam counts as done once it starts: 9:00 for the first period, 13:30 for the second.
+const exOver=x=>Date.now()>=+x.d+(x.p===1?9:13.5)*36e5,exCount=()=>EXAMS.filter(exOver).length;let exN=-1;
 setInterval(()=>{if(exCount()!==exN)exRender()},3e4);
 function exRender(){
   exN=exCount();$('exg').hidden=!exN;$('exg').innerHTML=`<span aria-hidden="true">${EXAMS.map((x,i)=>`<i class="${i<exN?'on':''}"></i>`).join('')}</span><span>${esc(fmt('exGot',exN))}</span>`;
